@@ -1,0 +1,45 @@
+# Decisões aprovadas, hipóteses e pendências
+
+## Decisões aprovadas em conversa
+
+| ID | Decisão | Gate |
+| --- | --- | --- |
+| D-01 | Nome `Eco`; identidade clássica/minimalista, violeta | 00/04 |
+| D-02 | Microblogging genérico, feed de pessoas seguidas | 00/01 |
+| D-03 | Publicações apenas textuais na v1.0; avatar permanece obrigatório como recurso | 01/04 |
+| D-04 | Extras: busca, bio, temas, responsividade, paginação, follow/unfollow, like/unlike | 00/01 |
+| D-05 | Autor de post pode apagar comentário de terceiros, **não editar** | 01 |
+| D-06 | Arquitetura monolito modular + React separado no mesmo monorepo | 02 |
+| D-07 | Django/DRF, PostgreSQL, React/TS, testes, docs, CI/CD como stack prevista | 02 |
+| D-08 | Seis entidades e política de exclusão definitiva, com perda de denúncias do conteúdo apagado | 03 |
+| D-09 | Design violeta claro/escuro, mobile e desktop | 04 |
+| D-10 | **Publicar abaixo da caixa de texto**, à direita | 04.2 |
+| D-11 | Navegação mobile: Início, Busca, Perfil e Configurações | 04.6 |
+| D-12 | WCAG 2.2 AA como meta adicional, não critério literal EBAC | 04.5 |
+
+## Pendências que bloqueiam partes do desenvolvimento
+
+| ID | Questão | Gatilho/onde resolver |
+| --- | --- | --- |
+| P-01 | Resultado de auditoria do Windows/versões | Gate 05.1 — bloqueio atual |
+| P-02 | Versões definitivas Python/Django/DRF/Node e compatibilidade | Gate 05.2 |
+| P-03 | Autenticação: sessão/CSRF vs token | Antes de implementar RF-02 e API |
+| P-04 | Contrato final de URLs, payloads e status HTTP | Antes de implementar integração front/backend |
+| P-05 | Provedor de hospedagem e quotas/custo verdadeiro | Antes de Gate 10 |
+| P-06 | Storage definitivo de avatares | Antes de RF-04 |
+| P-07 | Critérios adicionais EBAC e prazo, caso a plataforma os disponibilize | Antes do Gate 12 |
+| P-08 | Termos, aviso de privacidade, denúncia e retenção | Antes de abertura pública ampla |
+| P-09 | Política de visibilidade de perfis/posts para não autenticados | Antes do contrato final de API |
+| P-10 | Estabilizar política de mensagens da API e categorias de denúncias | Durante backend |
+| P-11 | Política de backup/restauração/retention e arquivos órfãos de avatar | Antes de deploy |
+
+## Inconsistências já corrigidas documentalmente
+
+- `Post` não entra automaticamente no próprio feed; posts próprios são acessíveis no perfil, preservando a exigência 'apenas seguidos'.
+- O enunciado fala em CRUD no objetivo; isso implica incluir editar/excluir, embora a lista resumida não detalhe as operações.
+- A matriz de permissões é **cumulativa** (uma pessoa pode ser autor do post e do comentário).
+- A política de denúncia implica perda de histórico após exclusão do alvo; consequência explicitada.
+- A primeira migração deve conter `User` customizado se `AUTH_USER_MODEL` for adotado.
+- A escolha inicial de autenticação por sessão **não deve ser tratada como definitiva**.
+- O PDF de Continuous Delivery exemplifica o Bookstore e não determina uma hospedagem obrigatória para o Eco.
+- Nenhum número de endpoints, limite de provedor, prazo ou link ainda não confirmado será apresentado como fato executado.

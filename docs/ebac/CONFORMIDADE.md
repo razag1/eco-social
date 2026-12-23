@@ -1,0 +1,45 @@
+# Matriz de conformidade — EBAC x Eco
+
+**Critério de leitura:** `Planejado` = coberto em documentos e protótipos, **não** implementado. A conformidade final depende de evidências de uso, testes, GitHub e deploy.
+
+| ID EBAC | Exigência do enunciado | Implementação prevista | Requisitos Eco | Tela/fluxo | Teste futuro | Estado |
+| --- | --- | --- | --- | --- | --- | --- |
+| EB-01 | Cadastro e login seguro | `accounts`, autenticação a fechar | RF-01/02 | UI-01/02 | TC-01/02 | Planejado |
+| EB-02 | Alteração opcional **e independente** de foto, nome, senha | `User`, avatar externo, update parcial, troca de senha isolada | RF-03/04/05 | UI-07/08 | TC-03/04/05 | Planejado |
+| EB-03 | Seguir e listar seguidos/seguidores | `Follow`, constraints, endpoints | RF-06/07 | UI-06/09 | TC-06/07 | Planejado |
+| EB-04 | Feed só com posts de seguidos | Consulta `Post` filtrada por `Follow` | RF-08 | UI-03 | TC-08/09 | Planejado |
+| EB-05 | CRUD de postagens (objetivo do exercício) | `Post` criar/ler/editar/excluir com ownership | RF-09/10/11/12 | UI-03/04/05 | TC-10/11/12 | Planejado |
+| EB-06 | Curtidas e comentários | `Like`, `Comment` | RF-13/14 | UI-05 | TC-13/14/15 | Planejado |
+| EB-07 | App hospedado online | Hosting a validar no Gate 10 | RT-05 | N/A | TC-25 | **Pendente** |
+| EB-08 | GitHub com instruções e link do deploy | Repositório real e README operacional | RT-06/07 | N/A | TC-26 | **Pendente** |
+| EB-09 | Python + Django com API REST | Back-end Django/DRF | RT-01/02 | N/A | TC-16 | Planejado |
+| EB-10 | Banco de dados (livre escolha) | PostgreSQL | RT-03 | N/A | TC-17 | Planejado |
+| EB-11 | Front-end permitido | React (opção expressamente permitida) | RT-04 | UI-01 a UI-14 | TC-18 | Planejado |
+
+## Auditoria dos extras aprovados (não confundir com EBAC)
+
+| Escopo adicional | Requisitos | Estado |
+| --- | --- | --- |
+| Busca | RF-17 | Planejado |
+| Biografia | RF-18 | Planejado |
+| Paginação e deixar de seguir/descurtir | RF-15/16/19 | Planejado |
+| Modo claro/escuro/automático e responsividade | RF-20/21 | Planejado |
+| Editar comentário próprio; dono do post apagar qualquer comentário | RF-22/23 | Planejado |
+| Denúncia/moderação e exclusão de conta | RF-24/25/26 | Planejado |
+| Foto de perfil obrigatória **como capacidade**, não como preenchimento | RF-04 | Planejado |
+| Imagens em publicações | Fora da v1.0; **não exigidas pelo enunciado** | Adiadas |
+
+## Pontos de controle antes da entrega
+
+- [ ] Evidências reais dos cenários TC-01 a TC-26.
+- [ ] Conta nova: cadastrar, autenticar, editar **apenas** nome, **apenas** foto e **apenas** senha.
+- [ ] Usuário A segue B e não segue C: posts de B aparecem, C não; posts do próprio A não entram automaticamente.
+- [ ] A consegue comentar/curtir; só donos autorizados editam/apagam; autor do post pode apagar comentários de terceiros.
+- [ ] API REST comprovada com requests e documentação; modelos persistem no banco.
+- [ ] Mobile e desktop demonstrados.
+- [ ] URL pública estável de app **e** código GitHub com orientações fiéis à instalação real.
+- [ ] Confirmar qualquer rubrica adicional da plataforma EBAC, se surgir.
+
+## Conclusão da auditoria documental
+
+**Não há requisito explícito do enunciado sem cobertura de planejamento.** Isto não atesta implementação, aprovação acadêmica nem aderência a todo o conteúdo de aulas não fornecidas. Ver [fontes e limites](FONTES_E_LIMITES.md).

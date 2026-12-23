@@ -1,0 +1,59 @@
+# Roadmap — Eco v1.0 (sem datas inventadas)
+
+**Status em 16/12/2026:** planejamento e protótipos aprovados; desenvolvimento ainda não demonstrado. Datas e duração das etapas são **a definir**. Os Gates representam condições de qualidade, não semanas de calendário.
+
+| Gate | Resultado esperado | Estado | Critério de saída |
+| --- | --- | --- | --- |
+| 00 — Produto e escopo | Nome, posicionamento e extras | **Aprovado** | Escopo explícito |
+| 01 — Requisitos e regras | Regras do negócio e limites | **Aprovado** | Requisitos rastreáveis ao enunciado |
+| 02 — Arquitetura | Monolito modular + REST + React | **Aprovado** | Responsabilidades e decisões documentadas |
+| 03 — Dados | ER, constraints, políticas de exclusão | **Aprovado** | Modelagem coerente e validável |
+| 04 — Interface | Identidade, wireframes, acessibilidade | **Aprovado** | Fluxos essenciais especificados |
+| 05 — Ambiente | Repositório e projetos iniciais verificáveis | **Em andamento — 05.1** | Auditoria Windows, dependências e smoke tests locais |
+| 06 — Back-end | API Django funcional e testada | Pendente | Fluxos críticos REST e permissões passando |
+| 07 — Front-end | Interface React funcional | Pendente | Telas principais e estados implementados |
+| 08 — Integração | Fluxos ponta a ponta | Pendente | Cadastro → follow → post → like/comment → perfil |
+| 09 — Qualidade/segurança | Testes e auditoria de acesso | Pendente | Sem violações críticas; evidências registradas |
+| 10 — Deploy | App público e persistente | Pendente | URL funcional, dados/avatares persistentes, HTTPS |
+| 11 — Documentação | README operacional e API | Pendente | Terceiro consegue instalar/usar com instruções reais |
+| 12 — Entrega EBAC | Revisão final e publicação | Pendente | Matriz obrigatória comprovada + links GitHub/deploy |
+
+## Gate 05 — preparação, execução incremental
+
+| ID | Ação | Evidência de conclusão |
+| --- | --- | --- |
+| 05.1 | Auditoriar Windows, Python, Poetry, Node/npm, Git, VS Code, Docker/Compose/WSL e `psql` | Saída de versões coletada e analisada |
+| 05.2 | Selecionar versões coerentes com o ambiente e documentar | Matriz de compatibilidade assinada no registro |
+| 05.3 | Criar estrutura real do monorepo | Diretórios existentes e identificados |
+| 05.4 | Configurar Git, README, `.gitignore`, GitHub | Repositório verificável, sem segredos |
+| 05.5 | Preparar Python, Poetry, ambiente virtual | Resolução de dependências demonstrada |
+| 05.6 | Iniciar Django + DRF + modelo customizado `User` | `manage.py check` e primeira migração testados |
+| 05.7 | Preparar PostgreSQL e Docker/Compose, se viáveis | Conexão e migrações reproduzíveis |
+| 05.8 | Iniciar React + TS | Servidor de desenvolvimento e build funcionando |
+| 05.9 | Configurar lint, formatador e testes mínimos | Verificações executadas |
+| 05.10 | Auditoria de abertura do desenvolvimento | Checklist e evidências de saída completos |
+
+**Bloqueio atual:** o diagnóstico real de ferramentas do Windows ainda não foi recebido. Não assumir versões instaladas com base em conversas antigas sobre o Bookstore.
+
+## Sequência recomendada após ambiente
+
+1. **Identidade e dados:** `accounts.User` customizado ANTES da primeira migração; constraints e relacionamentos.
+2. **Autenticação:** cadastro, login, sessão/token selecionado, logout, alteração de senha; permissões básicas.
+3. **Relacionamentos:** follow/unfollow, listagens e bloqueio de autorrelacionamento.
+4. **Publicações:** CRUD textual, validações e ownership.
+5. **Interações:** likes, comentários, autor da publicação pode apagar comentários.
+6. **Feed:** filtragem exclusivamente por seguidos, ordem e cursor.
+7. **Perfil e avatar:** edição parcial de nome/foto/senha, biografia.
+8. **Extras finais:** busca, temas, relatórios e moderação básica, exclusão de conta.
+9. **Integração, E2E, segurança, deploy e documentação de execução**, nesta ordem dependente de evidências.
+
+## Protocolo de conclusão de tarefa
+
+- Critérios de aceitação escritos antes da implementação.
+- Backend verifica permissões, dados e integridade; UI não é controle de segurança.
+- Teste automatizado onde aplicável, incluindo casos de falha.
+- Atualização do contrato de API e documentação, se houve alteração.
+- Resultado real registrado (comando, ambiente, data e evidência), sem marcar "aprovado" antecipadamente.
+- Reavaliação da matriz EBAC a cada Gate.
+
+Backlog detalhado: [docs/planejamento/BACKLOG.md](docs/planejamento/BACKLOG.md).

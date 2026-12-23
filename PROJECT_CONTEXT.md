@@ -1,0 +1,38 @@
+# Contexto rápido do projeto — leitura prioritária
+
+**Nome:** Eco (`eco.`) · **Produto:** rede social genérica de microblogging · **Idioma:** pt-BR.  
+**Status:** Gates 00–04 aprovados; Gate 05.1 em auditoria **não concluída**; nenhuma implementação demonstrada.  
+**Fonte normativa principal:** enunciado transcrito em [`docs/ebac/ENUNCIADO_FORNECIDO.md`](docs/ebac/ENUNCIADO_FORNECIDO.md).
+
+## Regras imutáveis da v1.0
+
+1. Django em Python + API REST, front-end React, banco de dados relacional escolhido como PostgreSQL.
+2. Cadastro e login seguro; edição **independente e opcional** de nome, **foto de perfil** e senha.
+3. Seguir e deixar de seguir; exibir seguidores e seguidos; **feed somente de pessoas seguidas**, ordenado por publicação mais recente.
+4. CRUD de publicações textuais de 1 a 280 caracteres; sem imagens em publicações na v1.0.
+5. Curtir/descurtir e comentar publicações. **O autor da publicação pode excluir qualquer comentário nela**, além do autor do comentário e do moderador autorizado; não pode editar comentários alheios.
+6. Limites de projeto: biografia até 160, username 3–30, nome até 50, comentários até 280, 20 itens/página, avatar opcional até 2 MB (validar arquivo).
+7. Interface clássica/minimalista, violeta, temas claro/escuro/automático; desktop/tablet/mobile; **botão Publicar abaixo da caixa de texto**, à direita, contador à esquerda.
+8. Deploy online, código no GitHub, documentação de uso e link público **obrigatórios antes da entrega**.
+
+## Fonte de verdade e precedência
+
+1. **Enunciado fornecido pelo estudante**: obrigatório para avaliação.
+2. **Decisões expressamente aprovadas nos Gates 00–04**: escopo do Eco, sem atribuí-las à EBAC.
+3. **Documentos de especificação neste pacote**: detalhamento revisável, com itens não decididos identificados.
+4. **Documentação oficial de ferramentas**: orientação técnica, nunca substitui as exigências da atividade.
+5. **Programa público da EBAC e PDF de Continuous Delivery do Bookstore**: evidência de contexto didático, **não** rubrica exaustiva do TCC.
+
+Se documentos entrarem em conflito, aplicar essa hierarquia e registrar a divergência em [`docs/planejamento/DECISOES_E_PENDENCIAS.md`](docs/planejamento/DECISOES_E_PENDENCIAS.md).
+
+## Pontos que NÃO estão confirmados
+
+- Versões e instalações presentes no Windows; credenciais e contas de hospedagem; URLs; data de entrega.
+- Método de autenticação definitivo (sessão Django é proposta inicial; token foi praticado no curso).
+- Contrato final de endpoints e payloads, plano de privacidade/moderação, hospedagem e custos reais.
+- Existência e resultados de testes, migrações ou aplicação no ar.
+- Correspondência com **todas** as aulas: somente o enunciado, o PDF recebido e o programa público foram conferidos.
+
+## Fluxo de implementação recomendado
+
+Ler `ROADMAP.md` → localizar o `BK-xxx` em `docs/planejamento/BACKLOG.md` → verificar requisitos `RF`/`RN` e contratos → implementar um incremento → executar testes pertinentes → registrar evidências → atualizar status, docs e conformidade. Não pular gates de aprovação humana quando necessário.
