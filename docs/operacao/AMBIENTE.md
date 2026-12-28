@@ -75,7 +75,7 @@ foreach ($c in $checks) {
 
 ## Estrutura de código alvo
 
-O back-end local já contém `config/`, `apps/accounts/`, `manage.py` e os arquivos do Poetry. Os outros apps e o front-end são planejados.
+O back-end contém config e apps/accounts. O front-end contém src/app e src/styles. Os demais módulos abaixo serão criados conforme as funcionalidades.
 
 ```text
 eco-social/
@@ -100,8 +100,31 @@ eco-social/
 1. `poetry run python manage.py check` passou com o usuário personalizado.
 2. A primeira migração de accounts criou User.
 3. Conexão, constraints e testes passaram no PostgreSQL.
-4. Inicializar React via script efetivamente presente em `package.json` e verificar build.
-5. Lint e suíte mínima passando; registrar comandos **reais** e saídas.
+4. O servidor Vite e o build passaram na etapa 05.8.
+5. Lint, formatação e testes mínimos passaram na etapa 05.9.
+
+## Verificações locais de qualidade
+
+Em `backend/`, use `poetry install` com o grupo dev padrão. Confira o banco pelo procedimento acima antes de executar a suíte.
+
+```powershell
+poetry check --lock
+poetry run ruff check .
+poetry run ruff format --check .
+poetry run python manage.py test apps.accounts --verbosity 2
+```
+
+O Ruff usa Python 3.14, regras E4, E7, E9, F, I e DJ e exclui as migrações geradas. Para aplicar formatação, use `poetry run ruff format .`.
+
+Em `frontend/`, use `npm ci` em uma cópia nova. Para desenvolver, use `npm run dev`. O Oxlint verifica o código. O Prettier usa aspas simples e dispensa ponto e vírgula quando possível. O comando `npm run format` aplica o estilo e ignora dist, coverage e package-lock.json.
+
+```powershell
+npm run typecheck
+npm run lint
+npm run format:check
+npm test
+npm run build
+```
 
 ## Critério de saída do Gate 05
 

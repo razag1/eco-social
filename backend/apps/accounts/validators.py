@@ -4,7 +4,6 @@ from warnings import catch_warnings, simplefilter
 from django.core.exceptions import ValidationError
 from PIL import Image
 
-
 AVATAR_FORMATS = {".jpg": "JPEG", ".jpeg": "JPEG", ".png": "PNG", ".webp": "WEBP"}
 
 

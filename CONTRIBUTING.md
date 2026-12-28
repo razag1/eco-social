@@ -12,7 +12,7 @@ Este documento descreve o processo **planejado** para a implementação do Eco. 
 ## Padrão de branches, commits e revisão (proposto)
 
 - Branches descritivas `feat/`, `fix/`, `docs/`, `test/`.
-- Commits legíveis, de preferência Conventional Commits.
+- Escreva as mensagens de commit em português e siga Conventional Commits quando aplicável, como em `test: verifica a marca na tela inicial`.
 - Pull requests pequenos, vinculados ao `BK-xxx` e ao `RF-xx`/`EB-xx` quando houver.
 - Executar lint, testes automatizados e verificações de segurança pertinentes ao que foi alterado.
 - Revisar alterações antes do merge em `main`; não incluir segredos nem material pessoal.

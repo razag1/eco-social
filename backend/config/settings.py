@@ -28,7 +28,10 @@ if env_file.is_file():
     for line in env_file.read_text(encoding="utf-8").splitlines():
         name, separator, value = line.partition("=")
         if separator and name in {
-            "DJANGO_SECRET_KEY", "DJANGO_DEBUG", "ECO_DB_PASSWORD", "ECO_DB_PORT"
+            "DJANGO_SECRET_KEY",
+            "DJANGO_DEBUG",
+            "ECO_DB_PASSWORD",
+            "ECO_DB_PORT",
         }:
             os.environ.setdefault(name, value.strip())
 

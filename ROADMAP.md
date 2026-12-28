@@ -1,6 +1,6 @@
 # Roadmap — Eco v1.0 (sem datas inventadas)
 
-Em 28/12/2026, as etapas 05.6 e 05.7 foram verificadas no Windows. O Gate 05 continua aberto.
+Em 28/12/2026, as etapas 05.6 a 05.9 foram verificadas no Windows. O Gate 05 continua aberto.
 
 | Gate | Resultado esperado | Estado | Critério de saída |
 | --- | --- | --- | --- |
@@ -29,8 +29,8 @@ Em 28/12/2026, as etapas 05.6 e 05.7 foram verificadas no Windows. O Gate 05 con
 | 05.5 | Preparar Python, Poetry, ambiente virtual | Resolução de dependências demonstrada |
 | 05.6 | Iniciar Django + DRF + modelo customizado `User` | `manage.py check` e primeira migração testados |
 | 05.7 | Preparar PostgreSQL e Docker/Compose, se viáveis | Conexão e migrações reproduzíveis |
-| 05.8 | Iniciar React + TS | Servidor de desenvolvimento e build funcionando |
-| 05.9 | Configurar lint, formatador e testes mínimos | Verificações executadas |
+| 05.8 | Iniciar React + TS | Validada localmente. Servidor e build funcionando. Veja o [registro de 05.8](docs/qualidade/REGISTRO_DE_EVIDENCIAS.md#gate-058). |
+| 05.9 | Configurar lint, formatador e testes mínimos | [Validada localmente](docs/qualidade/REGISTRO_DE_EVIDENCIAS.md#gate-059) com 12 testes Django e 2 Vitest. Auditoria 05.10 pendente. |
 | 05.10 | Auditoria de abertura do desenvolvimento | Checklist e evidências de saída completos |
 
 **05.6 e 05.7 validadas localmente.** A primeira migração de accounts criou User no PostgreSQL. As 19 migrações persistiram após reiniciar o serviço. Os 12 testes passaram em outro banco PostgreSQL temporário. Veja [ambiente](docs/operacao/AMBIENTE.md) e [evidências](docs/qualidade/REGISTRO_DE_EVIDENCIAS.md). Ainda faltam a auditoria completa e as demais verificações do Gate 05.

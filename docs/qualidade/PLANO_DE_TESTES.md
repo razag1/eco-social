@@ -1,6 +1,8 @@
 # Plano de testes e evidências
 
-**Status:** TODOS os cenários abaixo estão **planejados; nenhum foi executado neste pacote**. Backend: pytest/pytest-django + cliente DRF; front: Vitest; E2E: Playwright; acessibilidade automática + manual.
+O [Gate 05.9](REGISTRO_DE_EVIDENCIAS.md#gate-059) executou 12 testes de accounts com o executor do Django e PostgreSQL temporário. Eles cobrem partes de TC-01 a TC-04 e TC-17 no modelo. Dois testes Vitest com React Testing Library e jsdom verificaram a marca e o slogan da tela inicial, cobertura parcial de TC-18.
+
+Os cenários abaixo continuam como critérios para os fluxos completos. A suíte atual não verifica a API REST, navegação, interação entre usuários, jornadas E2E ou acessibilidade completa. O uso futuro de pytest, Playwright e outras ferramentas depende das próximas etapas.
 
 ## Cenários rastreáveis
 

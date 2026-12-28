@@ -80,9 +80,7 @@ class UserValidationTests(SimpleTestCase):
             ("photo.png", image_bytes("PNG") + bytes(2 * 1024 * 1024)),
         ):
             with self.subTest(filename=filename, size=len(content)):
-                avatar = SimpleUploadedFile(
-                    filename, content, content_type="image/png"
-                )
+                avatar = SimpleUploadedFile(filename, content, content_type="image/png")
                 user = User(**user_data(avatar=avatar))
                 user.set_unusable_password()
                 with self.assertRaises(ValidationError) as error:

@@ -7,7 +7,6 @@ from django.db.models.functions import Lower
 
 from .validators import validate_avatar
 
-
 USERNAME_PATTERN = r"\A\w{3,30}\Z"
 
 
@@ -23,7 +22,9 @@ class UserManager(DjangoUserManager):
         return super().get_by_natural_key(self.model.normalize_username(username))
 
     async def aget_by_natural_key(self, username):
-        return await super().aget_by_natural_key(self.model.normalize_username(username))
+        return await super().aget_by_natural_key(
+            self.model.normalize_username(username)
+        )
 
 
 class User(AbstractUser):

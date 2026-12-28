@@ -1,7 +1,7 @@
 # Contexto rápido do projeto — leitura prioritária
 
 **Nome:** Eco (`eco.`) · **Produto:** rede social genérica de microblogging · **Idioma:** pt-BR.  
-Gates 00–04 aprovados. **05.6 validada e 05.7 verificada localmente.** O Django usa PostgreSQL em Docker. As 19 migrações foram aplicadas e os 12 testes passaram. Veja o [registro](docs/qualidade/REGISTRO_DE_EVIDENCIAS.md).
+Gates 00–04 aprovados. **05.6 a 05.9 verificadas localmente.** Django usa PostgreSQL em Docker. O front-end React exibe a tela inicial. Lint, formatação, 12 testes Django, 2 Vitest, TypeScript e build passaram. A auditoria 05.10 permanece pendente. Veja o [registro](docs/qualidade/REGISTRO_DE_EVIDENCIAS.md#gate-059).
 **Fonte normativa principal:** enunciado transcrito em [`docs/ebac/ENUNCIADO_FORNECIDO.md`](docs/ebac/ENUNCIADO_FORNECIDO.md).
 
 ## Regras imutáveis da v1.0
