@@ -1,6 +1,6 @@
 # Backlog de implementação — tarefas rastreáveis
 
-**Estado de TODOS os itens:** `Pendente`, salvo as especificações documentais dos Gates 00–04 já aprovadas. Sem datas, estimativas de horas, commits ou execução inventados.
+BK-003 e BK-004 verificados no Windows. A [execução de BK-005](../qualidade/REGISTRO_DE_EVIDENCIAS.md) confirmou a primeira migração, as constraints e a autenticação nativa por username. A validação funcional no admin continua pendente.
 
 ## Prioridade
 

@@ -1,0 +1,23 @@
+[project]
+name = "eco-backend"
+version = "0.1.0"
+description = ""
+authors = [
+    {name = "Rafael Zaparolli de Agustini",email = "rapharbr.zappa@gmail.com"}
+]
+requires-python = ">=3.14,<3.15"
+dependencies = [
+    "django (>=5.2.8,<5.3)",
+    "djangorestframework (>=3.18.3,<4.0.0)",
+    "pillow (>=13.0.0,<14.0.0)",
+    "psycopg[binary] (>=3.2,<4.0)"
+]
+
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
+
+
+[tool.poetry]
+package-mode = false

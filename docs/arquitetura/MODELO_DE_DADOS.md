@@ -100,6 +100,10 @@ erDiagram
 | `Comment` | `(post_id,created_at,id)` | Comentários de um post |
 | `Report` | `(status,created_at)` | Fila administrativa |
 
+### Verificação de User nos Gates 05.6 e 05.7
+
+O modelo normaliza `username` com NFKC e minúsculas. O campo tem `unique=True` para o mecanismo de autenticação do Django. Uma `CheckConstraint` exige o formato e as minúsculas, dispensando outro índice único sobre `LOWER(username)`. Para `email`, uma única `UniqueConstraint` sobre `LOWER(email)` protege a unicidade. O [catálogo PostgreSQL](../qualidade/REGISTRO_DE_EVIDENCIAS.md) confirmou os dois índices únicos e o índice auxiliar de busca por padrão gerado pelo Django.
+
 ## Política de deleção aprovada
 
 - Post removido → cascata para comentários, likes e denúncias associadas.
@@ -114,4 +118,4 @@ Consultar `Post.author_id` pertencente aos `following_id` onde `follower_id` é 
 
 ## Validação do modelo
 
-Criar migrações, verificar SQL e constraints, exercitar exclusões, executar testes de concorrência de follow/like e retornar apenas após conferência. **Nenhuma migração foi executada neste pacote.**
+Criar migrações, verificar SQL e constraints, exercitar exclusões, executar testes de concorrência de follow/like e retornar apenas após conferência. A primeira migração de accounts foi aplicada no PostgreSQL local. As demais entidades continuam planejadas.

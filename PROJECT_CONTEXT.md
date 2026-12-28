@@ -1,7 +1,7 @@
 # Contexto rápido do projeto — leitura prioritária
 
 **Nome:** Eco (`eco.`) · **Produto:** rede social genérica de microblogging · **Idioma:** pt-BR.  
-**Status:** Gates 00–04 aprovados; Gate 05.1 em auditoria **não concluída**; nenhuma implementação demonstrada.  
+Gates 00–04 aprovados. **05.6 validada e 05.7 verificada localmente.** O Django usa PostgreSQL em Docker. As 19 migrações foram aplicadas e os 12 testes passaram. Veja o [registro](docs/qualidade/REGISTRO_DE_EVIDENCIAS.md).
 **Fonte normativa principal:** enunciado transcrito em [`docs/ebac/ENUNCIADO_FORNECIDO.md`](docs/ebac/ENUNCIADO_FORNECIDO.md).
 
 ## Regras imutáveis da v1.0
@@ -27,10 +27,10 @@ Se documentos entrarem em conflito, aplicar essa hierarquia e registrar a diverg
 
 ## Pontos que NÃO estão confirmados
 
-- Versões e instalações presentes no Windows; credenciais e contas de hospedagem; URLs; data de entrega.
+- Auditoria completa do Windows, contas de hospedagem, URL de deploy e data de entrega. As versões do back-end constam em [Ambiente](docs/operacao/AMBIENTE.md).
 - Método de autenticação definitivo (sessão Django é proposta inicial; token foi praticado no curso).
 - Contrato final de endpoints e payloads, plano de privacidade/moderação, hospedagem e custos reais.
-- Existência e resultados de testes, migrações ou aplicação no ar.
+- Testes da API e aplicação no ar.
 - Correspondência com **todas** as aulas: somente o enunciado, o PDF recebido e o programa público foram conferidos.
 
 ## Fluxo de implementação recomendado

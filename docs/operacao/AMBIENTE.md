@@ -1,6 +1,36 @@
 # Gate 05 — Auditoria e preparação do ambiente Windows
 
-**Status real:** 05.1 iniciado, sem saída de diagnóstico recebida nesta conversa. **Nenhuma instalação aqui foi comprovada.** Este documento não deve ser interpretado como guia de execução validado no computador do estudante.
+**05.6 e 05.7 verificadas localmente em 28/12/2026.** Windows, Python 3.14.0, Poetry 2.5.2, Django 5.2.20, DRF 3.18.3, Pillow 13.0.0 e psycopg 3.3.11 com binários. Docker Engine 29.9.3 e Compose 5.7.0 executaram PostgreSQL 17.12.
+
+## Desenvolvimento local
+
+O projeto Compose `eco-social-dev` usa a imagem oficial `postgres:17-alpine`, volume `eco-social-dev_pgdata` e rede própria. Só a interface local publica a porta 55432. A conta de inicialização `eco_dev` tem privilégios administrativos no contêiner exclusivo de desenvolvimento. Não reutilize essa configuração em produção.
+
+Em uma cópia nova, rode `poetry install` em backend. Copie `.env.example` para `.env` na raiz somente se ainda não existir. Preencha DJANGO_SECRET_KEY e ECO_DB_PASSWORD com valores aleatórios independentes, sem aspas. Use `secrets.token_urlsafe(64)` do Python para cada valor. O ambiente do processo tem prioridade. Preserve os segredos de instalações existentes. Alterar o arquivo não troca a senha de um volume já inicializado. Em caso de conflito, escolha outra porta livre em ECO_DB_PORT antes da primeira inicialização. Mantenha .env e .venv fora do Git.
+
+Na raiz, execute em PowerShell.
+
+```powershell
+docker compose config --quiet
+docker compose up -d --wait db
+docker compose ps
+docker compose exec -T db psql -U eco_dev -d eco_dev -c "SELECT current_database(), current_user, system_identifier FROM pg_control_system()"
+Set-Location backend
+poetry check --lock
+poetry run python manage.py check --database default
+poetry run python manage.py shell -c "from django.db import connection; c = connection.cursor(); c.execute('SELECT current_database(), current_user, system_identifier FROM pg_control_system()'); print(c.fetchone())"
+```
+
+Confirme que o contêiner pertence ao Eco, está saudável e que as consultas mostram o mesmo identificador, banco e usuário eco_dev. Se houver divergência, interrompa antes de migrar. Com o destino confirmado, execute em backend. O Django cria test_eco_dev temporariamente. Não autorize a substituição de um banco preexistente.
+
+```powershell
+poetry run python manage.py makemigrations --check --dry-run
+poetry run python manage.py migrate --plan
+poetry run python manage.py migrate
+poetry run python manage.py migrate --check
+poetry run python manage.py showmigrations
+poetry run python manage.py test apps.accounts --verbosity 2
+```
 
 ## Ferramentas a verificar
 
@@ -43,7 +73,9 @@ foreach ($c in $checks) {
 - Definir portas, diretórios e `.env.example` *conforme variáveis realmente consumidas pelo código*.
 - Não registrar credenciais reais em documentação ou logs.
 
-## Estrutura de código alvo (a criar, não existe neste pacote)
+## Estrutura de código alvo
+
+O back-end local já contém `config/`, `apps/accounts/`, `manage.py` e os arquivos do Poetry. Os outros apps e o front-end são planejados.
 
 ```text
 eco-social/
@@ -63,11 +95,11 @@ eco-social/
   README.md
 ```
 
-## Smoke tests futuros (somente depois de existir código)
+## Verificações do Gate 05
 
-1. `python manage.py check` — Django carrega e está configurado.
-2. Criar e aplicar migrações, confirmar `User` customizado na primeira migração.
-3. Conectar PostgreSQL, inserir/consultar registro de teste, sem derramar dados reais.
+1. `poetry run python manage.py check` passou com o usuário personalizado.
+2. A primeira migração de accounts criou User.
+3. Conexão, constraints e testes passaram no PostgreSQL.
 4. Inicializar React via script efetivamente presente em `package.json` e verificar build.
 5. Lint e suíte mínima passando; registrar comandos **reais** e saídas.
 

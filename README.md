@@ -1,11 +1,10 @@
 # Eco — rede social de microblogging
 
-> **Estado:** documentação e planejamento. **Não há implementação, testes executados, repositório remoto nem deploy comprovados neste pacote.**  
-> **Referência:** 16/12/2026 · **TCC:** Full Stack Python — EBAC.
+> **TCC Full Stack Python — EBAC** · 28/12/2026 · Gate 05 em andamento.
 
 O Eco é uma rede social de microblogging de identidade **clássica e minimalista**, com destaque **violeta**. O produto permite cadastro, autenticação, perfis editáveis, relacionamentos entre usuários, publicações textuais, curtidas e comentários. O feed mostra **somente postagens de pessoas seguidas**.
 
-Este repositório documental consolida as decisões dos Gates 00–04. O Gate 05 (ambiente) está iniciado, ainda sem auditoria técnica realizada.
+Este repositório reúne as decisões dos Gates 00–04 e a preparação local do back-end. Consulte o [guia de ambiente](docs/operacao/AMBIENTE.md) para configurar a chave de desenvolvimento e repetir as verificações.
 
 ## Leitura inicial (ordem recomendada)
 
@@ -25,16 +24,16 @@ Este repositório documental consolida as decisões dos Gates 00–04. O Gate 05
 | --- | --- |
 | Enunciado EBAC e decisões de produto | Documentados |
 | Gates 00 a 04 | Aprovados em planejamento |
-| Gate 05.1 — auditoria do Windows | Iniciado; resultado ainda não recebido |
-| Código executável | Não criado neste pacote |
-| Testes executados | Não |
+| Gates 05.6 e 05.7 | Django e DRF com `accounts.User` e PostgreSQL em Docker. Migrações aplicadas localmente. |
+| Repositório | `origin` local aponta para [razag1/eco-social](https://github.com/razag1/eco-social). Publicação do back-end pendente. |
+| Testes locais | [12 testes de modelo passaram em PostgreSQL](docs/qualidade/REGISTRO_DE_EVIDENCIAS.md) |
 | URL de deploy | Não disponível |
 | Data limite de entrega | Não informada |
 
 ## Tecnologias planejadas
 
 - **Obrigatórias pelo enunciado:** Python + Django, API REST, banco de dados, front-end permitido (React escolhido).
-- **Escolhas de projeto:** Django REST Framework, React + TypeScript, PostgreSQL, Poetry, Docker, GitHub Actions, pytest, Playwright, OpenAPI. As versões exatas precisam ser verificadas na auditoria de ambiente.
+- **Escolhas de projeto:** Django REST Framework, React + TypeScript, PostgreSQL, Poetry, Docker, GitHub Actions, pytest, Playwright, OpenAPI. As versões conferidas do back-end constam no guia de ambiente.
 - **Estrutura aprovada:** monolito modular para o back-end, front-end desacoplado, um repositório (monorepo).
 - **Infraestrutura:** alternativas gratuitas em estudo; fornecedor, franquias e custo zero **não garantidos**.
 

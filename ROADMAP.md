@@ -1,6 +1,6 @@
 # Roadmap — Eco v1.0 (sem datas inventadas)
 
-**Status em 16/12/2026:** planejamento e protótipos aprovados; desenvolvimento ainda não demonstrado. Datas e duração das etapas são **a definir**. Os Gates representam condições de qualidade, não semanas de calendário.
+Em 28/12/2026, as etapas 05.6 e 05.7 foram verificadas no Windows. O Gate 05 continua aberto.
 
 | Gate | Resultado esperado | Estado | Critério de saída |
 | --- | --- | --- | --- |
@@ -9,7 +9,7 @@
 | 02 — Arquitetura | Monolito modular + REST + React | **Aprovado** | Responsabilidades e decisões documentadas |
 | 03 — Dados | ER, constraints, políticas de exclusão | **Aprovado** | Modelagem coerente e validável |
 | 04 — Interface | Identidade, wireframes, acessibilidade | **Aprovado** | Fluxos essenciais especificados |
-| 05 — Ambiente | Repositório e projetos iniciais verificáveis | **Em andamento — 05.1** | Auditoria Windows, dependências e smoke tests locais |
+| 05 — Ambiente | Repositório e projetos iniciais verificáveis | **Em andamento** | Auditoria Windows, dependências e smoke tests locais |
 | 06 — Back-end | API Django funcional e testada | Pendente | Fluxos críticos REST e permissões passando |
 | 07 — Front-end | Interface React funcional | Pendente | Telas principais e estados implementados |
 | 08 — Integração | Fluxos ponta a ponta | Pendente | Cadastro → follow → post → like/comment → perfil |
@@ -33,7 +33,7 @@
 | 05.9 | Configurar lint, formatador e testes mínimos | Verificações executadas |
 | 05.10 | Auditoria de abertura do desenvolvimento | Checklist e evidências de saída completos |
 
-**Bloqueio atual:** o diagnóstico real de ferramentas do Windows ainda não foi recebido. Não assumir versões instaladas com base em conversas antigas sobre o Bookstore.
+**05.6 e 05.7 validadas localmente.** A primeira migração de accounts criou User no PostgreSQL. As 19 migrações persistiram após reiniciar o serviço. Os 12 testes passaram em outro banco PostgreSQL temporário. Veja [ambiente](docs/operacao/AMBIENTE.md) e [evidências](docs/qualidade/REGISTRO_DE_EVIDENCIAS.md). Ainda faltam a auditoria completa e as demais verificações do Gate 05.
 
 ## Sequência recomendada após ambiente
 

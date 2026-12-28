@@ -21,7 +21,7 @@
 
 | ID | Questão | Gatilho/onde resolver |
 | --- | --- | --- |
-| P-01 | Resultado de auditoria do Windows/versões | Gate 05.1 — bloqueio atual |
+| P-01 | Completar auditoria do Windows além do [ambiente do back-end](../operacao/AMBIENTE.md) | Gate 05.1 |
 | P-02 | Versões definitivas Python/Django/DRF/Node e compatibilidade | Gate 05.2 |
 | P-03 | Autenticação: sessão/CSRF vs token | Antes de implementar RF-02 e API |
 | P-04 | Contrato final de URLs, payloads e status HTTP | Antes de implementar integração front/backend |

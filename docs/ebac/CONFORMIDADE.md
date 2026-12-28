@@ -2,6 +2,8 @@
 
 **Critério de leitura:** `Planejado` = coberto em documentos e protótipos, **não** implementado. A conformidade final depende de evidências de uso, testes, GitHub e deploy.
 
+O [registro de 05.6 e 05.7](../qualidade/REGISTRO_DE_EVIDENCIAS.md) comprova o modelo e a autenticação nativa por username (parte de EB-01 e EB-02), o carregamento de Django e DRF (parte de EB-09) e o uso de PostgreSQL local (EB-10). Cadastro, login pela API e edição independente de perfil continuam pendentes.
+
 | ID EBAC | Exigência do enunciado | Implementação prevista | Requisitos Eco | Tela/fluxo | Teste futuro | Estado |
 | --- | --- | --- | --- | --- | --- | --- |
 | EB-01 | Cadastro e login seguro | `accounts`, autenticação a fechar | RF-01/02 | UI-01/02 | TC-01/02 | Planejado |
@@ -13,7 +15,7 @@
 | EB-07 | App hospedado online | Hosting a validar no Gate 10 | RT-05 | N/A | TC-25 | **Pendente** |
 | EB-08 | GitHub com instruções e link do deploy | Repositório real e README operacional | RT-06/07 | N/A | TC-26 | **Pendente** |
 | EB-09 | Python + Django com API REST | Back-end Django/DRF | RT-01/02 | N/A | TC-16 | Planejado |
-| EB-10 | Banco de dados (livre escolha) | PostgreSQL | RT-03 | N/A | TC-17 | Planejado |
+| EB-10 | Banco de dados (livre escolha) | PostgreSQL | RT-03 | N/A | TC-17 parcial | Validado localmente para User |
 | EB-11 | Front-end permitido | React (opção expressamente permitida) | RT-04 | UI-01 a UI-14 | TC-18 | Planejado |
 
 ## Auditoria dos extras aprovados (não confundir com EBAC)

@@ -1,6 +1,6 @@
 # Regras de negócio — Eco v1.0
 
-**Origem:** decisões aprovadas nos Gates 01–04. Nenhuma regra abaixo foi validada em código. As regras EBAC são citadas por meio dos `RF` e `EB`.
+As decisões dos Gates 01–04 permanecem aprovadas. Os [testes locais do Gate 05.6](../qualidade/REGISTRO_DE_EVIDENCIAS.md) cobrem regras de campos e senhas no modelo `User`. Os fluxos completos da API seguem pendentes. As referências `RF` e `EB` vinculam as regras ao enunciado.
 
 ## Contas e perfis
 
