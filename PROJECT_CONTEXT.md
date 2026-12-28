@@ -1,7 +1,7 @@
 # Contexto rápido do projeto — leitura prioritária
 
 **Nome:** Eco (`eco.`) · **Produto:** rede social genérica de microblogging · **Idioma:** pt-BR.  
-Gates 00–04 aprovados. **05.6 a 05.9 verificadas localmente.** Django usa PostgreSQL em Docker. O front-end React exibe a tela inicial. Lint, formatação, 12 testes Django, 2 Vitest, TypeScript e build passaram. A auditoria 05.10 permanece pendente. Veja o [registro](docs/qualidade/REGISTRO_DE_EVIDENCIAS.md#gate-059).
+Gates 00–04 aprovados. **Gate 05 concluído e aprovado em 28/12/2026.** O Gate 06 é a próxima etapa. A [auditoria 05.10](docs/qualidade/REGISTRO_DE_EVIDENCIAS.md#gate-0510) confirmou PostgreSQL, 12 testes Django e 2 Vitest. O React exibe a tela inicial. A API de produto permanece planejada.
 **Fonte normativa principal:** enunciado transcrito em [`docs/ebac/ENUNCIADO_FORNECIDO.md`](docs/ebac/ENUNCIADO_FORNECIDO.md).
 
 ## Regras imutáveis da v1.0
@@ -27,7 +27,7 @@ Se documentos entrarem em conflito, aplicar essa hierarquia e registrar a diverg
 
 ## Pontos que NÃO estão confirmados
 
-- Auditoria completa do Windows, contas de hospedagem, URL de deploy e data de entrega. As versões do back-end constam em [Ambiente](docs/operacao/AMBIENTE.md).
+- Contas de hospedagem, URL de deploy e data de entrega. As versões do back-end constam em [Ambiente](docs/operacao/AMBIENTE.md).
 - Método de autenticação definitivo (sessão Django é proposta inicial; token foi praticado no curso).
 - Contrato final de endpoints e payloads, plano de privacidade/moderação, hospedagem e custos reais.
 - Testes da API e aplicação no ar.

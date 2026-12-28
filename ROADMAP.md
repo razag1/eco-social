@@ -1,6 +1,6 @@
 # Roadmap — Eco v1.0 (sem datas inventadas)
 
-Em 28/12/2026, as etapas 05.6 a 05.9 foram verificadas no Windows. O Gate 05 continua aberto.
+Em 28/12/2026, o responsável pelo projeto aprovou a matriz de compatibilidade de 05.2 e o encerramento do Gate 05, considerando as ressalvas não impeditivas da auditoria 05.10.
 
 | Gate | Resultado esperado | Estado | Critério de saída |
 | --- | --- | --- | --- |
@@ -9,8 +9,8 @@ Em 28/12/2026, as etapas 05.6 a 05.9 foram verificadas no Windows. O Gate 05 con
 | 02 — Arquitetura | Monolito modular + REST + React | **Aprovado** | Responsabilidades e decisões documentadas |
 | 03 — Dados | ER, constraints, políticas de exclusão | **Aprovado** | Modelagem coerente e validável |
 | 04 — Interface | Identidade, wireframes, acessibilidade | **Aprovado** | Fluxos essenciais especificados |
-| 05 — Ambiente | Repositório e projetos iniciais verificáveis | **Em andamento** | Auditoria Windows, dependências e smoke tests locais |
-| 06 — Back-end | API Django funcional e testada | Pendente | Fluxos críticos REST e permissões passando |
+| 05 — Ambiente | Repositório e projetos iniciais verificáveis | **Concluído e aprovado** | Auditoria Windows, dependências e smoke tests locais |
+| 06 — Back-end | API Django funcional e testada | Próxima etapa, não iniciada | Fluxos críticos REST e permissões passando |
 | 07 — Front-end | Interface React funcional | Pendente | Telas principais e estados implementados |
 | 08 — Integração | Fluxos ponta a ponta | Pendente | Cadastro → follow → post → like/comment → perfil |
 | 09 — Qualidade/segurança | Testes e auditoria de acesso | Pendente | Sem violações críticas; evidências registradas |
@@ -23,17 +23,17 @@ Em 28/12/2026, as etapas 05.6 a 05.9 foram verificadas no Windows. O Gate 05 con
 | ID | Ação | Evidência de conclusão |
 | --- | --- | --- |
 | 05.1 | Auditoriar Windows, Python, Poetry, Node/npm, Git, VS Code, Docker/Compose/WSL e `psql` | Saída de versões coletada e analisada |
-| 05.2 | Selecionar versões coerentes com o ambiente e documentar | Matriz de compatibilidade assinada no registro |
+| 05.2 | Selecionar versões coerentes com o ambiente e documentar | [Matriz aprovada pelo responsável em 28/12/2026](docs/qualidade/REGISTRO_DE_EVIDENCIAS.md#encerramento-formal-do-gate-05) |
 | 05.3 | Criar estrutura real do monorepo | Diretórios existentes e identificados |
 | 05.4 | Configurar Git, README, `.gitignore`, GitHub | Repositório verificável, sem segredos |
 | 05.5 | Preparar Python, Poetry, ambiente virtual | Resolução de dependências demonstrada |
 | 05.6 | Iniciar Django + DRF + modelo customizado `User` | `manage.py check` e primeira migração testados |
 | 05.7 | Preparar PostgreSQL e Docker/Compose, se viáveis | Conexão e migrações reproduzíveis |
 | 05.8 | Iniciar React + TS | Validada localmente. Servidor e build funcionando. Veja o [registro de 05.8](docs/qualidade/REGISTRO_DE_EVIDENCIAS.md#gate-058). |
-| 05.9 | Configurar lint, formatador e testes mínimos | [Validada localmente](docs/qualidade/REGISTRO_DE_EVIDENCIAS.md#gate-059) com 12 testes Django e 2 Vitest. Auditoria 05.10 pendente. |
+| 05.9 | Configurar lint, formatador e testes mínimos | [Validada localmente](docs/qualidade/REGISTRO_DE_EVIDENCIAS.md#gate-059) com 12 testes Django e 2 Vitest. Reconfirmada em 05.10. |
 | 05.10 | Auditoria de abertura do desenvolvimento | Checklist e evidências de saída completos |
 
-**05.6 e 05.7 validadas localmente.** A primeira migração de accounts criou User no PostgreSQL. As 19 migrações persistiram após reiniciar o serviço. Os 12 testes passaram em outro banco PostgreSQL temporário. Veja [ambiente](docs/operacao/AMBIENTE.md) e [evidências](docs/qualidade/REGISTRO_DE_EVIDENCIAS.md). Ainda faltam a auditoria completa e as demais verificações do Gate 05.
+**Auditoria 05.10.** O [checklist e a matriz](docs/qualidade/REGISTRO_DE_EVIDENCIAS.md#gate-0510) preservam o parecer técnico com ressalvas. A decisão de autenticação (P-03 e ADR-004) permanece pendente antes da implementação do login.
 
 ## Sequência recomendada após ambiente
 

@@ -1,10 +1,18 @@
 # Eco — rede social de microblogging
 
-> **TCC Full Stack Python — EBAC** · 28/12/2026 · Gate 05 em andamento.
+> **TCC Full Stack Python — EBAC** · 28/12/2026 · Gate 05 concluído e aprovado.
 
-O Eco é uma rede social de microblogging de identidade **clássica e minimalista**, com destaque **violeta**. O produto permite cadastro, autenticação, perfis editáveis, relacionamentos entre usuários, publicações textuais, curtidas e comentários. O feed mostra **somente postagens de pessoas seguidas**.
+O Eco é um projeto de microblogging. A versão planejada inclui perfis, publicações, curtidas, comentários e feed exclusivo das pessoas seguidas. Hoje há um modelo de usuário Django, PostgreSQL local e uma tela inicial React. A API do produto e os fluxos sociais ainda não foram implementados.
 
-Este repositório reúne as decisões dos Gates 00–04 e a preparação local do back-end. Consulte o [guia de ambiente](docs/operacao/AMBIENTE.md) para configurar a chave de desenvolvimento e repetir as verificações.
+## Execução local no Windows
+
+Use PowerShell, Git, Python 3.14, Poetry 2.5, Node.js 24 com npm e Docker Desktop com contêineres Linux. Veja as [versões verificadas](docs/qualidade/REGISTRO_DE_EVIDENCIAS.md#gate-0510).
+
+1. Para uma cópia nova, execute `git clone https://github.com/razag1/eco-social.git` e `Set-Location eco-social`. Se já tiver o projeto, comece na raiz.
+2. Siga o [guia de ambiente](docs/operacao/AMBIENTE.md#desenvolvimento-local) para instalar o back-end, gerar o .env, iniciar o PostgreSQL e conferir a identidade do banco antes de migrar.
+3. Em backend, execute `poetry run python manage.py runserver 127.0.0.1:8000`. A rota administrativa é `/admin/`.
+4. Em outro terminal na raiz, execute `Set-Location frontend`, `npm.cmd ci` em cópia nova e `npm.cmd run dev -- --host 127.0.0.1`. Abra o endereço exibido pelo Vite. A tela inicial funciona independentemente do Django.
+5. Consulte os [comandos de qualidade](docs/operacao/AMBIENTE.md#verificações-locais-de-qualidade). Para encerrar os servidores, use Ctrl+C nos respectivos terminais.
 
 ## Leitura inicial (ordem recomendada)
 
@@ -25,8 +33,8 @@ Este repositório reúne as decisões dos Gates 00–04 e a preparação local d
 | Enunciado EBAC e decisões de produto | Documentados |
 | Gates 00 a 04 | Aprovados em planejamento |
 | Gates 05.6 e 05.7 | Django e DRF com `accounts.User` e PostgreSQL em Docker. Migrações aplicadas localmente. |
-| Repositório | `origin` local aponta para [razag1/eco-social](https://github.com/razag1/eco-social). Publicação do back-end pendente. |
-| Testes locais | [12 testes de modelo passaram em PostgreSQL](docs/qualidade/REGISTRO_DE_EVIDENCIAS.md) |
+| Repositório | [Checkpoint d507f94](https://github.com/razag1/eco-social/commit/d507f9474f1823af8a14611bad5632e72e07bdb9) confirmado em main em 28/12/2026. |
+| Testes locais | 12 Django e 2 Vitest passaram. [Aprovações de 05.2 e do Gate 05](docs/qualidade/REGISTRO_DE_EVIDENCIAS.md#encerramento-formal-do-gate-05). |
 | URL de deploy | Não disponível |
 | Data limite de entrega | Não informada |
 
@@ -39,7 +47,7 @@ Este repositório reúne as decisões dos Gates 00–04 e a preparação local d
 
 ## Funcionalidades fora da v1.0
 
-Imagens em publicações, vídeos, mensagens diretas, notificações em tempo real, republicações e mecanismos de recomendação. **Foto de perfil é obrigatória** e permanece na v1.0.
+Imagens em publicações, vídeos, mensagens diretas, notificações em tempo real, republicações e mecanismos de recomendação. Oferecer a edição da foto de perfil é obrigatório. O preenchimento é opcional.
 
 ## Regras de contribuição e manutenção
 

@@ -77,3 +77,75 @@ O Edge 159.0.4402.78 em modo sem janela renderizou o título Eco, a marca eco. e
 - `docker compose ps` indicou serviço saudável. As consultas pelo contêiner e pelo Django confirmaram eco_dev e a mesma identidade do PostgreSQL, sem test_eco_dev prévio. Via `poetry run python -u -` e `call_command('test', 'apps.accounts', verbosity=2, interactive=True)`, passaram 12 testes em 3,326 s. Após a execução, test_eco_dev estava ausente e eco_dev continuava com 19 migrações.
 - Em frontend, `npm install -D prettier vitest jsdom @testing-library/react @testing-library/dom --no-fund` instalou Prettier 3.10.3, Vitest 5.1.2, jsdom 31.3.0 e Testing Library React 16.3.3 e DOM 10.4.2. `npm ci --dry-run --no-fund` confirmou o lockfile. A configuração do Oxlint 1.100.0 foi preservada.
 - Após `npm run format`, passaram `npm run typecheck`, `npm run lint`, `npm run format:check`, `npm run test` e `npm run build` (16 módulos). Vitest executou 2 testes em 1,39 s. A marca eco. foi encontrada no título de nível 1 e o slogan no conteúdo principal. A execução usou DOM simulado. Fluxos completos de TC-18 e testes E2E seguem pendentes.
+
+### Gate 05.10
+
+Auditoria de 28/12/2026, 19h18–19h21 (UTC−03). O diretório de trabalho estava limpo no início. O SHA de `git rev-parse HEAD` coincidiu com a consulta à branch main no GitHub, [d507f94](https://github.com/razag1/eco-social/commit/d507f9474f1823af8a14611bad5632e72e07bdb9). O commit reúne 05.8 e 05.9. As notas de 05.8 e 05.9 descrevem o momento anterior à publicação.
+
+#### Matriz de compatibilidade do Gate 05.2
+
+| Grupo | Versões observadas | Evidência |
+| --- | --- | --- |
+| Estação | Windows 10 Home Single Language 10.0.19045, PowerShell 7.7.0, Git 2.55.0.windows.5, VS Code 1.151.1 | Get-CimInstance Win32_OperatingSystem, $PSVersionTable, git --version, code.cmd --version |
+| Python | Python 3.14.0, Poetry 2.5.2, Django 5.2.20, DRF 3.18.3, Pillow 13.0.0, psycopg e psycopg-binary 3.3.11, Ruff 0.17.8 | py -0, poetry --version, importlib.metadata, instalação e testes |
+| Banco | Docker Engine 29.9.3, Compose 5.7.0, WSL 2, PostgreSQL e psql 17.12 | docker version, docker compose version, wsl.exe -l -v, docker compose exec -T db psql --version. Cliente psql ausente do PATH do Windows, disponível no contêiner. |
+| Interface | Node.js 24.15.0, npm 11.14.1, React e React DOM 19.3.1, TypeScript 7.1.2, Vite 8.4.6, plugin React 6.4.0 | node -v, npm.cmd -v, npm.cmd ls --depth=0 e build |
+| Qualidade web | Oxlint 1.100.0, Prettier 3.10.3, Vitest 5.1.2, jsdom 31.3.0, Testing Library React 16.3.3 e DOM 10.4.2 | lint, formatação e testes |
+
+Compatibilidade observada nesta estação. Na auditoria, a aprovação formal ainda estava pendente. O responsável pelo projeto aprovou a matriz em 28/12/2026, conforme o [registro de encerramento](#encerramento-formal-do-gate-05).
+
+#### Checklist de saída
+
+| Etapa | Parecer | Evidência observada |
+| --- | --- | --- |
+| 05.1 | Verificada | Inventário acima. Docker Desktop em WSL 2. |
+| 05.2 | Aprovada | Versões validadas em conjunto. Aprovação formal do responsável em 28/12/2026. |
+| 05.3 | Verificada | 70 arquivos em HEAD, incluindo backend, frontend, docs e compose.yaml. |
+| 05.4 | Verificada no escopo local | Publicação confirmada, exclusões e revisão de credenciais abaixo. |
+| 05.5 | Verificada | Python em backend/.venv e reinstalação isolada pelo lockfile. |
+| 05.6 | Verificada | accounts.User, CreateModel na 0001_initial aplicada, histórico consistente. |
+| 05.7 | Verificada | Banco identificado, saudável, 19 migrações aplicadas e nenhuma pendente. |
+| 05.8 | Verificada | Vite respondeu HTTP 200, tela renderizada nos dois temas e build concluído. |
+| 05.9 | Verificada | Lint, formatação, tipos, 12 testes Django e 2 Vitest passaram. |
+| 05.10 | Auditoria realizada | Parecer técnico favorável com ressalvas não impeditivas. Encerramento aprovado em 28/12/2026. |
+
+#### Repositório e instalação isolada
+
+- `git ls-files`, `git check-ignore -v` e leitura dos três commits alcançáveis por HEAD. As exclusões cobrem .env, .venv, caches, mídia, SQLite, node_modules e dist. A busca pelos dois valores locais e por padrões de chaves, tokens e senhas encontrou apenas dados sintéticos dos testes e a referência do Compose à variável de senha. Nenhum segredo real identificado nesse escopo. A análise não cobre forks, logs externos ou todo formato possível de credencial.
+- `backend/poetry.toml` contém apenas a opção de ambiente virtual no projeto. O campo de autoria em pyproject.toml inclui nome e e-mail. Confirmar se o contato é adequado para divulgação antes da entrega.
+- `git archive --format=zip HEAD backend frontend` com saída em pasta temporária e extração por Expand-Archive. Em backend, `poetry install` instalou nove pacotes do lockfile em outra .venv. `poetry run python -m pip check` passou. Com .env novo e aleatório, `poetry run python manage.py check` passou. Em frontend, `npm.cmd ci --no-fund` instalou 94 pacotes e `npm.cmd run build` passou. Nenhuma instalação existente foi substituída.
+- A cópia isolada não recebeu dados de desenvolvimento. Não houve segundo cluster, recriação do volume ou instalação em outro Windows. A cópia de trabalho temporária ficou fora do repositório.
+
+#### PostgreSQL e Django
+
+`docker compose config --quiet`, `docker compose ps` e `docker inspect eco-social-dev-db-1` confirmaram o serviço saudável, porta 127.0.0.1:55432 e volume eco-social-dev_pgdata em /var/lib/postgresql/data. O identificador retornado por pg_control_system() via psql e Django coincidiu com o da validação anterior. A evidência de reinício está em 05.7. O serviço não foi reiniciado nesta etapa.
+
+Em backend, `poetry check --lock`, `poetry run ruff check .` e `poetry run ruff format --check .` passaram em 12 arquivos Python. Via `poetry run python -u -`, MigrationLoader confirmou a operação inicial e o histórico. O procedimento conferiu o destino eco_dev, o usuário eco_dev, a interface local e a ausência prévia de test_eco_dev. Chamadas Django executadas após essa conferência:
+
+```python
+call_command('check', databases=['default'])
+call_command('makemigrations', dry_run=True, check_changes=True, interactive=False)
+call_command('migrate', check_unapplied=True, interactive=False)
+call_command('test', 'apps.accounts', keepdb=True, verbosity=1)
+```
+
+Zero problemas, nenhuma alteração de modelo ou migração pendente. Passaram 12 testes em 2,747 s. **test_eco_dev foi preservado**. A consulta final confirmou 19 migrações e zero usuários no banco eco_dev.
+
+#### Front-end
+
+Em frontend, `npm.cmd run typecheck`, `npm.cmd run lint`, `npm.cmd run format:check`, `npm.cmd run test` e `npm.cmd run build` passaram. Vitest executou dois testes em 1,29 s. O build processou 16 módulos. `npm.cmd run dev -- --host 127.0.0.1 --port 5180 --strictPort` iniciou o servidor. Invoke-WebRequest retornou HTTP 200.
+
+As opções iniciais de tema do Edge produziram imagens idênticas. Com emulação explícita de prefers-color-scheme no Edge, o título Eco, a marca eco. e o slogan permaneceram visíveis. Fundo e destaque corresponderam ao design aprovado no [claro](eco-05-10-light.png) (#F7F7FA, #6246D4) e no [escuro](eco-05-10-dark.png) (#101116, #B6A4FF). O teste cobre a tela inicial. Não houve validação de navegação, acessibilidade integral ou fluxos E2E.
+
+#### Conferência final do guia
+
+Às 19h24 (UTC−03), em backend, passaram `poetry run python manage.py check --database default`, a consulta de identidade via `manage.py shell` e `poetry run python manage.py migrate --plan` sem operações previstas. Com `poetry run python manage.py runserver 127.0.0.1:8010 --noreload`, a página /admin/login/ respondeu HTTP 200. Não houve tentativa de login. Os caminhos dos links locais da documentação foram conferidos e `git diff --check` passou.
+
+### Encerramento formal do Gate 05
+
+Em 28/12/2026, após a auditoria 05.10, o responsável pelo projeto comunicou duas aprovações formais.
+
+1. Aprovou a matriz de compatibilidade do Gate 05.2, resolvendo a pendência P-02.
+2. Aprovou o encerramento do Gate 05, considerando o parecer da auditoria 05.10 e suas ressalvas não impeditivas.
+
+**Gate 05 concluído e aprovado.** O Gate 06 é a próxima etapa e ainda não foi iniciado. As aprovações se limitam ao ambiente de desenvolvimento. Permanecem pendentes a decisão de autenticação da ADR-004, a hospedagem, o armazenamento de mídia, as funcionalidades planejadas e a comprovação integral da conformidade com o enunciado da EBAC.

@@ -16,13 +16,15 @@
 | D-10 | **Publicar abaixo da caixa de texto**, à direita | 04.2 |
 | D-11 | Navegação mobile: Início, Busca, Perfil e Configurações | 04.6 |
 | D-12 | WCAG 2.2 AA como meta adicional, não critério literal EBAC | 04.5 |
+| D-13 | O responsável aprovou a matriz de compatibilidade em 28/12/2026 | 05.2 |
+| D-14 | O responsável aprovou o encerramento do Gate 05 em 28/12/2026, considerando as ressalvas não impeditivas da auditoria | 05.10 |
 
 ## Pendências que bloqueiam partes do desenvolvimento
 
 | ID | Questão | Gatilho/onde resolver |
 | --- | --- | --- |
-| P-01 | Completar auditoria do Windows além do [ambiente do back-end](../operacao/AMBIENTE.md) | Gate 05.1 |
-| P-02 | Versões definitivas Python/Django/DRF/Node e compatibilidade | Gate 05.2 |
+| P-01 | Inventário local [registrado](../qualidade/REGISTRO_DE_EVIDENCIAS.md#gate-0510) em 28/12/2026 | Resolvida na auditoria 05.10 |
+| P-02 | [Matriz de compatibilidade aprovada](../qualidade/REGISTRO_DE_EVIDENCIAS.md#encerramento-formal-do-gate-05) | Resolvida em 28/12/2026 (D-13) |
 | P-03 | Autenticação: sessão/CSRF vs token | Antes de implementar RF-02 e API |
 | P-04 | Contrato final de URLs, payloads e status HTTP | Antes de implementar integração front/backend |
 | P-05 | Provedor de hospedagem e quotas/custo verdadeiro | Antes de Gate 10 |

@@ -1,6 +1,6 @@
 # Guia de contribuição e revisão
 
-Este documento descreve o processo **planejado** para a implementação do Eco. O repositório remoto ainda não foi criado neste pacote.
+Este guia orienta as contribuições ao [repositório Eco](https://github.com/razag1/eco-social).
 
 ## Antes de qualquer alteração
 

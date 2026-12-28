@@ -18,7 +18,8 @@
 | [Estados e acessibilidade](interface/ESTADOS_E_ACESSIBILIDADE.md) | Critérios WCAG e feedbacks |
 | [Plano de testes](qualidade/PLANO_DE_TESTES.md) | Cenários, evidências e estratégia |
 | [Critérios de entrega](qualidade/CRITERIOS_DE_ACEITE.md) | DoD e requisitos de liberação |
-| [Ambiente](operacao/AMBIENTE.md) | Auditoria Windows e instalação condicionada |
+| [Ambiente](operacao/AMBIENTE.md) | Instalação e verificações no Windows |
+| [Registro de evidências](qualidade/REGISTRO_DE_EVIDENCIAS.md#gate-0510) | Checklist do Gate 05, compatibilidade, comandos e resultados |
 | [Deploy](operacao/ENTREGA_E_DEPLOY.md) | Infraestrutura e validação online |
 | [Manual de uso](operacao/MANUAL_USUARIO.md) | Fluxos de uso planejados; completar com aplicação real |
 | [Backlog](planejamento/BACKLOG.md) | Tarefas com dependências e critérios de aceite |

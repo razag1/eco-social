@@ -1,6 +1,6 @@
 # Implantação, operação e entrega acadêmica
 
-**Estado:** planejamento. **Não há URL real de deploy nem repositório GitHub remoto fornecidos.** Não inventar esses links.
+O [repositório GitHub](https://github.com/razag1/eco-social) foi confirmado na auditoria 05.10. Hospedagem e URL pública da aplicação continuam pendentes.
 
 ## Exigências EBAC: obrigatórias
 
