@@ -84,4 +84,4 @@ TanStack Query para cache/invalidação de chamadas HTTP; React para estado visu
 
 ## Escolhas abertas
 
-Autenticação final, contratos HTTP/payloads, fornecedor de deploy e media, manejo detalhado de relatórios e política de privacidade. Não tratar essas decisões como implementadas.
+Persistência do token no cliente, contratos HTTP das rotas futuras, fornecedor de deploy e media, manejo detalhado de relatórios e política de privacidade. Não tratar essas decisões como implementadas.

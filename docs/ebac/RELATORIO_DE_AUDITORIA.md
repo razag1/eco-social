@@ -8,7 +8,7 @@ O [commit publicado d507f94](https://github.com/razag1/eco-social/commit/d507f94
 
 O README e o guia de deploy indicavam que a publicação estava pendente. A auditoria corrigiu esse estado e separou as funções previstas das disponíveis. O guia de ambiente agora explica como gerar as variáveis em uma cópia nova e preservar o banco de testes. O [registro de encerramento](../qualidade/REGISTRO_DE_EVIDENCIAS.md#encerramento-formal-do-gate-05) documenta as duas aprovações.
 
-## Confronto com a EBAC
+## Confronto com a EBAC na data do Gate 05.10
 
 A referência normativa é o [enunciado fornecido](ENUNCIADO_FORNECIDO.md). A [matriz EBAC](CONFORMIDADE.md) detalha as obrigações e os testes associados.
 
@@ -26,7 +26,7 @@ PostgreSQL, Docker, TypeScript, ferramentas de qualidade, temas, busca e a permi
 ## Próximas decisões e riscos
 
 - Manter as descrições dos próximos commits em português.
-- Antes do login, decidir entre sessão e token conforme [ADR-004](../adr/ADR-004-auth-pendente.md). Definir CSRF, CORS e contrato HTTP para a arquitetura escolhida.
+- Atualização após a auditoria de ambiente. A [ADR-004](../adr/ADR-004-auth-pendente.md) resolveu a autenticação em 06.0. A [matriz atual](CONFORMIDADE.md) registra os testes de API de 06.1. CORS e integração com o navegador seguem pendentes.
 - Restringir DEBUG e o usuário administrativo do contêiner ao desenvolvimento. O banco test_eco_dev permanece disponível exclusivamente para a suíte.
 - Revisar a divulgação do e-mail de autoria do pacote. A inspeção dos três commits não substitui verificação contínua de segredos.
 - Planejar armazenamento persistente de fotos, hospedagem, privacidade, custos, backups, acessibilidade e testes de integração. A auditoria não testou produção nem restauração de backup.

@@ -149,3 +149,36 @@ Em 28/12/2026, após a auditoria 05.10, o responsável pelo projeto comunicou du
 2. Aprovou o encerramento do Gate 05, considerando o parecer da auditoria 05.10 e suas ressalvas não impeditivas.
 
 **Gate 05 concluído e aprovado.** O Gate 06 é a próxima etapa e ainda não foi iniciado. As aprovações se limitam ao ambiente de desenvolvimento. Permanecem pendentes a decisão de autenticação da ADR-004, a hospedagem, o armazenamento de mídia, as funcionalidades planejadas e a comprovação integral da conformidade com o enunciado da EBAC.
+
+### Gate 06.0
+
+Em 28/12/2026, o responsável aprovou o token nativo do DRF como mecanismo exclusivo da API. A [ADR-004](../adr/ADR-004-auth-pendente.md) registra a decisão D-15, os limites do token e a política de revogação. A persistência no cliente continua aberta.
+
+### Gate 06.1
+
+Em 28/12/2026, entre 19h58 e 20h03 (UTC−03), no Windows, base local `e9138eb` com alterações ainda sem commit. Django 5.2.20, DRF 3.18.3 e PostgreSQL 17.12. O [contrato REST](../arquitetura/API_REST.md) documenta as entradas, as respostas e as permissões.
+
+#### Migrações
+
+`docker compose ps` mostrou o serviço saudável. O identificador de pg_control_system() consultado via psql no contêiner coincidiu com o obtido pelo Django no eco_dev em 127.0.0.1:55432. A base test_eco_dev preservada em 05.10 tinha 19 migrações e nenhum usuário. O plano de desenvolvimento continha só as quatro operações de avanço do app authtoken. Não houve alteração em accounts.User, accounts.0001_initial ou nos lockfiles.
+
+Em backend, `poetry run python -u -` executou as verificações com MigrationExecutor, conferência da identidade do servidor e os comandos administrativos abaixo via django.core.management.call_command, em etapas separadas.
+
+```python
+call_command("migrate", plan=True)
+call_command("migrate", "authtoken", interactive=False)
+call_command("showmigrations", "authtoken", "accounts")
+call_command("check", databases=["default"])
+call_command("makemigrations", dry_run=True, check_changes=True, interactive=False)
+call_command("migrate", check_unapplied=True)
+call_command("test", keepdb=True, verbosity=2)
+```
+
+O DRF forneceu 0001_initial, 0002_auto_20160226_1747, 0003_tokenproxy e 0004_alter_tokenproxy_options. O PostgreSQL confirmou chave primária em key, unicidade de user_id e referência a accounts_user(id). O histórico ficou consistente, sem mudança de modelo ou migração pendente. A suíte aplicou as mesmas migrações no banco de testes. A consulta final por psql nos dois bancos encontrou 23 migrações, zero usuários e zero tokens em cada um.
+
+#### Qualidade e segurança
+
+- `poetry check --lock` retornou All set! e `poetry run ruff check .` passou. `poetry run ruff format --check .` confirmou 16 arquivos formatados. O check Django passou sem problemas.
+- Primeira execução com 22 testes aprovados. Após acrescentar verificações de logs e métodos HTTP, a suíte completa passou com **24 testes em 16,188 s**, incluindo 12 testes anteriores do modelo e 12 de API em [test_api.py](../../backend/apps/accounts/test_api.py). O banco de testes foi preservado.
+- TC-01 e TC-02 na API local cobrem cadastro, hash, rejeição de dados inválidos e duplicados, login por username e e-mail, mensagens uniformes de erro, token compartilhado, conta inativa, acesso ao perfil e revogação. Sessão isolada, Bearer e token inválido não deram acesso. Após logout, a chave anterior recebeu 401 e um novo login emitiu outra.
+- TC-16, TC-17 e TC-21 têm cobertura parcial. Foram verificadas as chaves JSON permitidas, a ausência de senha e hash nas respostas, no-store, os métodos de acesso e a ausência dos valores de teste nas mensagens de aviso capturadas de django.request. Não foram auditados os logs de infraestrutura, HTTPS de produção, cliente React ou integração externa.

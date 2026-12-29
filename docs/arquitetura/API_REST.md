@@ -1,6 +1,6 @@
-# API REST — contrato preliminar v1
+# API REST — Eco v1
 
-**Estado:** desenho proposto no Gate 02, com harmonizações documentais; **nenhuma rota ou payload foi implementado nem testado**. Revisar e congelar contrato HTTP antes de começar a construir o front-end. Base sugerida: `/api/v1/`.
+A base é `/api/v1/`. Apenas as quatro operações de 06.1 abaixo foram implementadas. As demais são propostas.
 
 ## Convenções
 
@@ -9,7 +9,36 @@
 - Erros previsíveis, com status HTTP apropriado; mensagens úteis sem revelar existência de contas no login.
 - Usuários acessados por `username` em perfis públicos e por `id` em relações. **Confirmar coerência e estabilidade** antes da implementação.
 - Datas em ISO 8601 com fuso/UTC; o front-end formata para pt-BR.
-- Autenticação ainda pendente: **sessão Django + CSRF é proposta inicial**, sujeito a decisão fundamentada vs token praticado no curso.
+- A [ADR-004](../adr/ADR-004-auth-pendente.md) define o token nativo do DRF. Envie JSON com `Content-Type: application/json`. Use HTTPS em produção.
+
+## Contrato implementado no Gate 06.1
+
+| Método e caminho completo | Entrada | Sucesso |
+| --- | --- | --- |
+| POST /api/v1/auth/register/ | JSON com username, email, display_name e password obrigatórios | 201 com o próprio perfil, sem emissão de token |
+| POST /api/v1/auth/login/ | JSON com identifier (username ou e-mail) e password | 200 com `{"token":"<chave>"}` |
+| GET /api/v1/users/me/ | Token obrigatório, sem corpo | 200 com o próprio perfil |
+| POST /api/v1/auth/logout/ | Token obrigatório, sem corpo | 204 sem conteúdo. Revoga a chave compartilhada. |
+
+Cadastro e login dispensam autorização. Omita a credencial anterior nesses pedidos. Para as duas rotas protegidas use `Authorization: Token <chave>`. Sessão e Bearer não autenticam. O login reutiliza a chave ativa. Depois do logout, um novo login emite outra chave.
+
+Exemplo de cadastro com valores ilustrativos. Substitua o marcador de senha no cliente.
+
+```json
+{"username":"Eco_01","email":"Pessoa@example.com","display_name":"Pessoa","password":"<senha>"}
+```
+
+O login aceita `{"identifier":"eco_01","password":"<senha>"}` ou o e-mail no mesmo campo. A senha preserva espaços. Os identificadores são normalizados sem distinção de caixa. Valem RN-01 a RN-05, incluindo os validadores nativos do Django.
+
+Exemplo do perfil devolvido ao titular no cadastro e em GET /users/me/. O e-mail é privado.
+
+```json
+{"id":1,"username":"eco_01","email":"pessoa@example.com","display_name":"Pessoa","bio":"","avatar":null}
+```
+
+- 400 para campos inválidos ou ausentes, com mensagens por campo. Duplicidade de username ou e-mail retorna `{"detail":"Nome de usuário ou e-mail já cadastrado."}`.
+- 401 com `WWW-Authenticate: Token` para autenticação ausente ou inválida em rotas protegidas. Credenciais de login incorretas, conta inexistente ou inativa recebem a mesma resposta `{"detail":"Credenciais inválidas."}`.
+- 405 para método não permitido em uma rota autenticada. As respostas dos quatro endpoints usam `Cache-Control` com `no-store`.
 
 ## Catálogo de rotas candidatas
 
@@ -17,11 +46,7 @@
 
 | Método | Caminho | Operação | Acesso esperado |
 | --- | --- | --- | --- |
-| POST | `/auth/register/` | Cadastro | Anônimo |
-| POST | `/auth/login/` | Login | Anônimo |
-| POST | `/auth/logout/` | Encerrar sessão | Autenticado |
 | POST | `/auth/change-password/` | Trocar senha com senha atual | Autenticado |
-| GET | `/users/me/` | Consultar o próprio perfil | Autenticado |
 | PATCH | `/users/me/` | Alterar nome e/ou biografia (partial) | Titular |
 | PATCH | `/users/me/avatar/` | Upload ou troca da foto | Titular |
 | DELETE | `/users/me/avatar/` | Retirar foto | Titular |
@@ -29,7 +54,7 @@
 | GET | `/users/` | Buscar/listar usuários (`?search=`) | Autenticado |
 | GET | `/users/{username}/` | Perfil por username | Autenticado |
 
-> **Importante:** os caminhos específicos de avatar e do mecanismo de CSRF são detalhamento **proposto**, não decisão original do Gate 02. O uso de uma rota exclusiva para avatar ou de `PATCH /users/me/` multipart deve ser decidido na primeira implementação de perfil.
+> O contrato de upload do avatar e de atualização parcial permanece em análise.
 
 ### Relacionamentos
 
@@ -136,12 +161,12 @@ No banco, `target_type` será convertido para `post_id` **ou** `comment_id`, nun
 - Atualização de perfil, senha, avatar ou exclusão de conta: só titular.
 - Idempotência de follow e like deve ser testada junto das constraints únicas.
 
-## Erros esperados e semântica HTTP
+## Códigos propostos para as rotas futuras
 
 | HTTP | Condição típica |
 | --- | --- |
 | 400 | Dados inválidos, texto acima do limite, avatar não permitido |
-| 401 | Não autenticado (estratégia exata depende de autenticador DRF) |
+| 401 | Autenticação ausente ou inválida |
 | 403 | Autenticado sem permissão; falha de CSRF quando aplicável |
 | 404 | Recurso não encontrado, ou ocultado conforme política escolhida |
 | 409 | Conflito de unicidade se mapeado explicitamente |

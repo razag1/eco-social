@@ -1,14 +1,14 @@
 # Segurança, privacidade e autorização
 
-**Estado:** requisitos planejados, implementação pendente.
+O Gate 06.1 cobre a autenticação da API. Os controles de produção e das funções sociais permanecem planejados.
 
 ## Autenticação
 
-- Login seguro, senhas hasheadas com infraestrutura do Django, validação de senha e autenticação antes de mutações.
-- **Pendente de fechamento:** SessionAuthentication com cookies seguros (`HttpOnly`, `Secure`, `SameSite` conforme topologia) **versus** token. A escolha deve considerar hospedagem real, navegador, CSRF e conteúdo efetivamente aprendido no curso.
-- Com sessões, **todos os métodos inseguros** (`POST`, `PUT`, `PATCH`, `DELETE`) precisam de proteção CSRF. Ver https://www.django-rest-framework.org/topics/ajax-csrf-cors/ .
-- Não usar `localStorage` para guardar senhas/tokens sensíveis. Minimizar exposição a XSS.
-- Logout efetivamente invalida a sessão/token conforme estratégia implementada.
+- A [ADR-004](../adr/ADR-004-auth-pendente.md) estabelece TokenAuthentication como único autenticador DRF e IsAuthenticated como padrão. Só cadastro e login têm AllowAny. A sessão do admin continua separada e sujeita à proteção CSRF do Django.
+- O gerenciador de User aplica os validadores e o hash do Django. A API recebe a senha apenas para escrita. O perfil do titular expõe somente os seis campos do [contrato](API_REST.md). Login por username ou e-mail usa a mesma mensagem para credenciais incorretas e contas inativas.
+- Use HTTPS em produção e envie a chave no cabeçalho Authorization. Respostas usam no-store. O token não expira automaticamente. Um login bem-sucedido reutiliza a chave. Logout remove a chave do servidor para todos os clientes.
+- Restrinja acesso à tabela de tokens, ao admin e a backups. Nunca registre Authorization, senha, corpo de login ou chave em logs. Antes do deploy, verificar a ocultação de dados sensíveis em proxies e monitoramento, desativar DEBUG e definir limites de tentativas.
+- Não há persistência de credenciais implementada no React. localStorage não foi aprovado. Mitigar XSS e definir CORS antes da integração.
 
 ## Controle de acesso: exemplos críticos
 
@@ -59,4 +59,4 @@ Permitidos JPEG, PNG e WebP até 2 MB; verificar o **conteúdo real**, não conf
 
 ## Pendências
 
-Escolha final de autenticação e topologia de domínio, parâmetros de throttling, política de retenção, categorias de denúncia e provedores reais. Tudo isso exige decisão explícita e teste.
+Topologia de domínio e tratamento da chave pelo cliente, parâmetros de throttling, política de retenção, categorias de denúncia e provedores reais. Tudo isso exige decisão explícita e teste.

@@ -18,6 +18,7 @@
 | D-12 | WCAG 2.2 AA como meta adicional, não critério literal EBAC | 04.5 |
 | D-13 | O responsável aprovou a matriz de compatibilidade em 28/12/2026 | 05.2 |
 | D-14 | O responsável aprovou o encerramento do Gate 05 em 28/12/2026, considerando as ressalvas não impeditivas da auditoria | 05.10 |
+| D-15 | TokenAuthentication nativo do DRF aprovado pelo responsável em 28/12/2026 conforme [ADR-004](../adr/ADR-004-auth-pendente.md) | 06.0 |
 
 ## Pendências que bloqueiam partes do desenvolvimento
 
@@ -25,7 +26,7 @@
 | --- | --- | --- |
 | P-01 | Inventário local [registrado](../qualidade/REGISTRO_DE_EVIDENCIAS.md#gate-0510) em 28/12/2026 | Resolvida na auditoria 05.10 |
 | P-02 | [Matriz de compatibilidade aprovada](../qualidade/REGISTRO_DE_EVIDENCIAS.md#encerramento-formal-do-gate-05) | Resolvida em 28/12/2026 (D-13) |
-| P-03 | Autenticação: sessão/CSRF vs token | Antes de implementar RF-02 e API |
+| P-03 | Token nativo do DRF para a API. Armazenamento no React ainda sem decisão. | Mecanismo resolvido em 06.0 (D-15) |
 | P-04 | Contrato final de URLs, payloads e status HTTP | Antes de implementar integração front/backend |
 | P-05 | Provedor de hospedagem e quotas/custo verdadeiro | Antes de Gate 10 |
 | P-06 | Storage definitivo de avatares | Antes de RF-04 |
@@ -42,6 +43,6 @@
 - A matriz de permissões é **cumulativa** (uma pessoa pode ser autor do post e do comentário).
 - A política de denúncia implica perda de histórico após exclusão do alvo; consequência explicitada.
 - A primeira migração deve conter `User` customizado se `AUTH_USER_MODEL` for adotado.
-- A escolha inicial de autenticação por sessão **não deve ser tratada como definitiva**.
+- A proposta de sessão foi substituída pela decisão D-15.
 - O PDF de Continuous Delivery exemplifica o Bookstore e não determina uma hospedagem obrigatória para o Eco.
 - Nenhum número de endpoints, limite de provedor, prazo ou link ainda não confirmado será apresentado como fato executado.

@@ -1,6 +1,6 @@
 # Regras de negócio — Eco v1.0
 
-As decisões dos Gates 01–04 permanecem aprovadas. Os [testes locais do Gate 05.6](../qualidade/REGISTRO_DE_EVIDENCIAS.md) cobrem regras de campos e senhas no modelo `User`. Os fluxos completos da API seguem pendentes. As referências `RF` e `EB` vinculam as regras ao enunciado.
+As decisões dos Gates 01–04 permanecem aprovadas. Os [testes locais do Gate 05.6](../qualidade/REGISTRO_DE_EVIDENCIAS.md) cobrem regras de campos e senhas no modelo `User`. O [Gate 06.1](../qualidade/REGISTRO_DE_EVIDENCIAS.md#gate-061) cobre RN-01 a RN-06 e o acesso autenticado ao próprio perfil. As operações sociais continuam pendentes. As referências `RF` e `EB` vinculam as regras ao enunciado.
 
 ## Contas e perfis
 

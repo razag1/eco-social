@@ -10,7 +10,7 @@ Em 28/12/2026, o responsável pelo projeto aprovou a matriz de compatibilidade d
 | 03 — Dados | ER, constraints, políticas de exclusão | **Aprovado** | Modelagem coerente e validável |
 | 04 — Interface | Identidade, wireframes, acessibilidade | **Aprovado** | Fluxos essenciais especificados |
 | 05 — Ambiente | Repositório e projetos iniciais verificáveis | **Concluído e aprovado** | Auditoria Windows, dependências e smoke tests locais |
-| 06 — Back-end | API Django funcional e testada | Próxima etapa, não iniciada | Fluxos críticos REST e permissões passando |
+| 06 — Back-end | API Django funcional e testada | Em andamento (06.1 testada localmente) | Fluxos críticos REST e permissões passando |
 | 07 — Front-end | Interface React funcional | Pendente | Telas principais e estados implementados |
 | 08 — Integração | Fluxos ponta a ponta | Pendente | Cadastro → follow → post → like/comment → perfil |
 | 09 — Qualidade/segurança | Testes e auditoria de acesso | Pendente | Sem violações críticas; evidências registradas |
@@ -33,12 +33,20 @@ Em 28/12/2026, o responsável pelo projeto aprovou a matriz de compatibilidade d
 | 05.9 | Configurar lint, formatador e testes mínimos | [Validada localmente](docs/qualidade/REGISTRO_DE_EVIDENCIAS.md#gate-059) com 12 testes Django e 2 Vitest. Reconfirmada em 05.10. |
 | 05.10 | Auditoria de abertura do desenvolvimento | Checklist e evidências de saída completos |
 
-**Auditoria 05.10.** O [checklist e a matriz](docs/qualidade/REGISTRO_DE_EVIDENCIAS.md#gate-0510) preservam o parecer técnico com ressalvas. A decisão de autenticação (P-03 e ADR-004) permanece pendente antes da implementação do login.
+**Auditoria 05.10.** O [checklist e a matriz](docs/qualidade/REGISTRO_DE_EVIDENCIAS.md#gate-0510) preservam o parecer técnico com ressalvas. A pendência P-03 foi resolvida em 06.0.
+
+## Gate 06 — Back-end
+
+| Etapa | Estado |
+| --- | --- |
+| 06.0 — BK-006 | [Token nativo do DRF](docs/adr/ADR-004-auth-pendente.md) aprovado pelo responsável em 28/12/2026 |
+| 06.1 — BK-007 | [Cadastro, login, logout e consulta do titular](docs/arquitetura/API_REST.md) implementados e [testados no PostgreSQL](docs/qualidade/REGISTRO_DE_EVIDENCIAS.md#gate-061) |
+| 06.2 | Próxima etapa, sem implementação. Confirmar o escopo. BK-008 prevê a troca de senha isolada e exige definir a revogação do token nesse fluxo. |
 
 ## Sequência recomendada após ambiente
 
 1. **Identidade e dados:** `accounts.User` customizado ANTES da primeira migração; constraints e relacionamentos.
-2. **Autenticação:** cadastro, login, sessão/token selecionado, logout, alteração de senha; permissões básicas.
+2. **Autenticação:** cadastro, login, token nativo do DRF, logout, alteração de senha; permissões básicas.
 3. **Relacionamentos:** follow/unfollow, listagens e bloqueio de autorrelacionamento.
 4. **Publicações:** CRUD textual, validações e ownership.
 5. **Interações:** likes, comentários, autor da publicação pode apagar comentários.

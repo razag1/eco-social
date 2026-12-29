@@ -2,6 +2,8 @@
 
 BK-003 e BK-004 verificados no Windows. A [execução de BK-005](../qualidade/REGISTRO_DE_EVIDENCIAS.md) confirmou a primeira migração, as constraints e a autenticação nativa por username. A validação funcional no admin continua pendente.
 
+BK-006 resolvido pela [ADR-004](../adr/ADR-004-auth-pendente.md). BK-007 implementado e testado localmente com GET do titular. BK-008 continua pendente.
+
 ## Prioridade
 
 `P0`: necessário para TCC EBAC; `P1`: melhoria aprovada importante; `P2`: acabamento/operacional. **A ordem respeita dependências e não implica duração.**

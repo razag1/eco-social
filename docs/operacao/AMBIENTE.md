@@ -46,6 +46,8 @@ poetry run python manage.py showmigrations
 poetry run python manage.py test apps.accounts --keepdb --verbosity 2
 ```
 
+O Gate 06.1 requer as quatro migrações fornecidas por `rest_framework.authtoken`. Elas fazem parte do comando migrate acima. Para a suíte completa, use `poetry run python manage.py test --keepdb` após a conferência do destino.
+
 ## Instalação do front-end
 
 Em outro PowerShell na raiz, execute em cópia nova. O npm ci reinstala as dependências em node_modules a partir do lockfile. Para iniciar um ambiente já instalado, use apenas o comando dev dentro de frontend.

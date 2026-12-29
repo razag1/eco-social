@@ -2,7 +2,9 @@
 
 O [Gate 05.9](REGISTRO_DE_EVIDENCIAS.md#gate-059) executou 12 testes de accounts com o executor do Django e PostgreSQL temporário. Eles cobrem partes de TC-01 a TC-04 e TC-17 no modelo. Dois testes Vitest com React Testing Library e jsdom verificaram a marca e o slogan da tela inicial, cobertura parcial de TC-18.
 
-Os cenários abaixo continuam como critérios para os fluxos completos. A suíte atual não verifica a API REST, navegação, interação entre usuários, jornadas E2E ou acessibilidade completa. O uso futuro de pytest, Playwright e outras ferramentas depende das próximas etapas.
+No [Gate 06.1](REGISTRO_DE_EVIDENCIAS.md#gate-061), TC-01 e TC-02 passaram no nível da API de contas, incluindo o logout e a revogação. TC-16 e TC-17 têm cobertura parcial para essas rotas. As verificações de dados sensíveis cobrem respostas e mensagens de aviso do Django em teste. TC-21 completo depende da infraestrutura final.
+
+A suíte local não cobre navegação, interação entre usuários, jornadas E2E, acessibilidade completa ou ambiente de produção. Os cenários que dependem dessas etapas permanecem planejados.
 
 ## Cenários rastreáveis
 
