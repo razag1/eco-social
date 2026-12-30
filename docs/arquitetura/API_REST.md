@@ -1,13 +1,13 @@
 # API REST — Eco v1
 
-A base é `/api/v1/`. As oito operações do Lote A abaixo foram implementadas. As demais são propostas.
+A base é `/api/v1/`. A API local implementa oito operações de contas e 16 operações sociais. As rotas candidatas estão identificadas separadamente.
 
 ## Convenções
 
 - Respostas JSON para operações comuns; `multipart/form-data` apenas para avatar.
 - HTTPS em produção; nunca devolver senha/hash, cookies sensíveis ou campos internos do Django.
 - Erros previsíveis, com status HTTP apropriado; mensagens úteis sem revelar existência de contas no login.
-- Usuários acessados por `username` em perfis públicos e por `id` em relações. **Confirmar coerência e estabilidade** antes da implementação.
+- Nas rotas sociais, use o id numérico do usuário, post ou comentário indicado no caminho. O perfil público por username continua proposto.
 - Datas em ISO 8601 com fuso/UTC; o front-end formata para pt-BR.
 - A [ADR-004](../adr/ADR-004-auth-pendente.md) define o token nativo do DRF. Envie JSON com `Content-Type: application/json`. Use HTTPS em produção.
 
@@ -72,15 +72,9 @@ A API identifica a conta exclusivamente pelo token. Os campos preservam espaços
 
 Uma confirmação divergente retorna `{"new_password_confirm":["As senhas não coincidem."]}`. Nenhuma resposta de validação inclui os valores de entrada, o hash ou a chave.
 
-## Catálogo de rotas candidatas
+## Lote B
 
-### Contas e perfil
-
-| Método | Caminho | Operação | Acesso esperado |
-| --- | --- | --- | --- |
-| DELETE | `/users/me/` | Excluir conta após confirmação | Titular |
-| GET | `/users/` | Buscar/listar usuários (`?search=`) | Autenticado |
-| GET | `/users/{username}/` | Perfil por username | Autenticado |
+Todas as operações abaixo exigem `Authorization: Token <chave>`. As URLs são relativas a `/api/v1/`. O usuário exibido em listas e em `author` contém apenas `id`, `username`, `display_name` e `avatar` (URL ou null). Autoria, seguidor e titular da curtida vêm do token.
 
 ### Relacionamentos
 
@@ -113,6 +107,24 @@ Uma confirmação divergente retorna `{"new_password_confirm":["As senhas não c
 | PATCH | `/comments/{id}/` | Editar comentário **próprio** |
 | DELETE | `/comments/{id}/` | Excluir — autor do comentário, autor do post ou moderador |
 
+### Entradas e respostas
+
+- PUT e DELETE de follow e like não precisam de corpo. Retornam 204 inclusive em repetição para um alvo existente. O vínculo é unilateral. Seguir a si próprio retorna 400. É permitido curtir o próprio post.
+- POST e PATCH de post ou comentário recebem unicamente `{"content":"Texto"}`. Entre 1 e 280 caracteres incluindo espaços e quebras de linha. Texto inteiramente em branco, campos extras (inclusive author_id, foto ou resposta aninhada) e tipos inválidos retornam 400. POST devolve 201 e PATCH devolve 200 com o objeto. A criação deixa edited_at nulo. A edição registra edited_at e mantém created_at.
+- GET de detalhe retorna 200. A contagem de curtidas está em like_count no detalhe, no perfil e no feed. comment_count conta os comentários e liked_by_me indica a curtida do titular. Comentários contêm id, post_id, author, content, created_at e edited_at.
+- DELETE de post ou comentário autorizado devolve 204. A exclusão do post remove curtidas e comentários associados. Permissões Django `posts.delete_post` e `interactions.delete_comment` autorizam as respectivas exclusões. Ser staff isoladamente não basta. Somente o autor do conteúdo edita. O autor do post também pode excluir comentários de terceiros nesse post.
+- 401 para chave ausente, inválida ou revogada. 403 para alteração ou exclusão sem permissão. 404 para recurso ausente. 405 para método não oferecido. Nenhum GET global de posts. Erros inesperados tratados pelo DRF usam o 500 genérico do Lote A.
+
+## Catálogo de rotas candidatas
+
+### Contas e perfil
+
+| Método | Caminho | Operação | Acesso esperado |
+| --- | --- | --- | --- |
+| DELETE | `/users/me/` | Excluir conta após confirmação | Titular |
+| GET | `/users/` | Buscar/listar usuários (`?search=`) | Autenticado |
+| GET | `/users/{username}/` | Perfil por username | Autenticado |
+
 ### Moderação
 
 | Método | Caminho | Operação |
@@ -121,7 +133,7 @@ Uma confirmação divergente retorna `{"new_password_confirm":["As senhas não c
 
 Django Admin poderá atender a gestão de denúncias da v1.0, sem criar uma API administrativa pública adicional.
 
-## Exemplos **ilustrativos** de payload — não implementados
+## Exemplos de payload
 
 ### Criar publicação
 
@@ -131,12 +143,12 @@ Django Admin poderá atender a gestão de denúncias da v1.0, sem criar uma API 
 { "content": "Meu primeiro eco!" }
 ```
 
-**Resposta sugerida:** `201 Created`:
+**Resposta ilustrativa de criação** (`201 Created`)
 
 ```json
 {
   "id": 123,
-  "author": { "id": 7, "username": "exemplo", "display_name": "Pessoa Exemplo" },
+  "author": { "id": 7, "username": "exemplo", "display_name": "Pessoa Exemplo", "avatar": null },
   "content": "Meu primeiro eco!",
   "created_at": "2026-12-16T12:00:00Z",
   "edited_at": null,
@@ -170,13 +182,13 @@ No banco, `target_type` será convertido para `post_id` **ou** `comment_id`, nun
 
 ### Paginação do feed
 
-`GET /api/v1/feed/?cursor=<token>` — token opaco; não inventar composição. Sugestão de resposta:
+GET das listas retorna 200 com até 20 itens. Exemplo de feed sem seguidos ou sem publicações disponíveis
 
 ```json
 { "results": [], "next": null, "previous": null }
 ```
 
-**Contrato de paginação definitivo será definido com o paginador escolhido no DRF**, garantindo `created_at DESC, id DESC` e ausência de publicações de não seguidos.
+Siga as URLs de next e previous quando presentes. O cursor é opaco, assinado e vinculado ao titular e caminho. Um cursor inválido retorna 400. Feed, posts do perfil e vínculos seguem `created_at DESC, id DESC`. Comentários usam ordem crescente pelos mesmos campos. A página seguinte parte estritamente depois do último par, sem deslocamento por posição. O feed consulta a cada página somente autores ativos seguidos, inclusive posts anteriores ao vínculo. Unfollow retira esse autor. Publicações próprias ficam no perfil. Para ver conteúdo novo no topo, recarregue a primeira página. Não há snapshot entre requisições.
 
 ## Autorização por operação
 

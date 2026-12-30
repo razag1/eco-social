@@ -231,3 +231,33 @@ Poetry e lint passaram. Ruff confirmou 19 arquivos formatados. Django sem proble
 **Aceite na API local.** Em ensaio adicional com APIClient e uma única conta sintética, cadastro 201, login e GET 200, nome e bio em PATCH separados 200, envio e substituição da foto 200. Um segundo processo Django recuperou a imagem do diretório temporário compartilhado com HTTP 200. Troca de senha 204, token e senha antigos rejeitados com 401, novo login 200 e perfil preservado. Remoção da foto e logout 204, GET posterior 401. Após limpeza, zero usuários e tokens no banco de teste.
 
 TC-01 a TC-05 cobertos na API local. A interface e o armazenamento persistente no deploy não foram testados. EB-02 permanece parcial. O fornecedor de mídia e o tratamento operacional de arquivos órfãos seguem pendentes.
+
+### Lote B
+
+30/12/2026, Windows, Django 5.2.20, PostgreSQL 17.12 em Docker. Antes das alterações, árvore limpa e main local, origin/main e GitHub no [checkpoint publicado do Lote A](https://github.com/razag1/eco-social/commit/a11eca89c2c6f4446fe912ee5e1810fc23686865). Escopo BK-011 a BK-017, com verificações de BK-029. Os testes HTTP abaixo usam APIClient do DRF, sem navegador.
+
+**Migrações.** O banco eco_dev do serviço db em 127.0.0.1:55432 e a conexão Django coincidiram em banco, usuário e identificador de cluster 7724475651935494178. Antes da aplicação, MigrationExecutor confirmou o histórico e um plano de três migrações contendo apenas CreateModel. A inspeção de sqlmigrate e a execução de migrate foram feitas por call_command. Aplicadas posts.0001_initial, interactions.0001_initial e relationships.0001_initial. O histórico passou de 23 para 26. Nas quatro tabelas novas, pg_constraint confirmou 4 PK, 7 FK, 3 checks e 2 constraints únicas validadas. pg_indexes mostrou 11 índices. Nenhuma tabela de feed.
+
+**Comandos em backend**
+
+```powershell
+poetry run python -B manage.py makemigrations relationships posts interactions
+poetry run python -B manage.py test apps.relationships apps.posts apps.interactions apps.feed --keepdb -v 1
+poetry check --lock
+poetry run ruff check --no-cache .
+poetry run ruff format --check --no-cache .
+poetry run python -B manage.py check --database default
+poetry run python -B manage.py makemigrations --check --dry-run
+poetry run python -B manage.py migrate --check
+poetry run python -B manage.py test --keepdb -v 1
+```
+
+O primeiro lint indicou DJ008 em quatro modelos. Adicionado `__str__` com identificadores. Na verificação final, Poetry e Ruff passaram, 42 arquivos formatados, system check sem problemas, sem mudanças de modelo ou migrações pendentes. Suíte social com 24 testes em 1,969 s. Suíte completa com 70 testes em 30,732 s, OK no test_eco_dev preservado. Os três 500 induzidos em contas são regressões de segurança do Lote A.
+
+**TC-06 a TC-15.** Testados vínculos idempotentes e unilaterais, bloqueio de autorrelacionamento, listas, CRUD, autoria pelo token, likes e comentários. No teste de TC-15 o dono da publicação recebeu 403 ao editar comentário alheio e 204 ao apagá-lo. A contagem caiu de 1 para 0. Terceiro sem permissão recebeu 403 nas duas operações. As permissões de exclusão de post e comentário foram testadas separadamente. A cascata pelo ORM manteve intactos os dados de outra publicação. As 16 operações sociais retornaram 401 sem token.
+
+**Feed e consultas.** O titular viu o histórico do seguido sem incluir posts próprios ou de terceiro mais recente. Unfollow removeu o autor inclusive na continuação de uma página. Com 45 posts de horário idêntico, houve 20, 20 e 5 resultados na ordem exata esperada mesmo com inserção entre páginas. Também testados retorno, exclusão do registro limítrofe e cursor de outra conta ou rota. assertNumQueries mediu 2 consultas na página de feed e 3 nas páginas de seguidores, posts de perfil e comentários, incluindo autenticação.
+
+**Concorrência fora da suíte.** Duas conexões PostgreSQL distintas executaram PUT no mesmo vínculo. A primeira transação foi mantida aberta até pg_blocking_pids confirmar a espera da segunda. Follow e Like tiveram cada um 204 e 204 e uma única linha persistida. Dados sintéticos removidos no banco de teste. Sem ensaio de carga.
+
+**Limites.** TC-16 e TC-17 foram avaliados para o escopo local. Interface, acesso externo e entrega online permanecem pendentes. A paginação consulta o estado atual a cada pedido. Exclusão de conta, denúncias e moderação avançada não fazem parte deste lote.

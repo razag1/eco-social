@@ -59,6 +59,10 @@ INSTALLED_APPS = [
     "rest_framework",
     "rest_framework.authtoken",
     "apps.accounts.apps.AccountsConfig",
+    "apps.relationships",
+    "apps.posts",
+    "apps.interactions",
+    "apps.feed",
 ]
 
 AUTH_USER_MODEL = "accounts.User"

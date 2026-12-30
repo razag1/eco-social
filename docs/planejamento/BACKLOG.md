@@ -4,6 +4,8 @@ BK-003 e BK-004 verificados no Windows. A [execução de BK-005](../qualidade/RE
 
 BK-006 resolvido pela [ADR-004](../adr/ADR-004-auth-pendente.md). BK-007 implementado e testado localmente com GET do titular. BK-008 [testado em 06.2](../qualidade/REGISTRO_DE_EVIDENCIAS.md#gate-062). BK-009 e BK-010 testados na API no [Lote A](../qualidade/REGISTRO_DE_EVIDENCIAS.md#lote-a). A persistência da foto foi verificada localmente. Falta validá-la no deploy.
 
+BK-011 a BK-017 implementados e [testados no PostgreSQL no Lote B](../qualidade/REGISTRO_DE_EVIDENCIAS.md#lote-b). BK-029 tem cobertura local para contas e API social. A jornada React de BK-030 permanece pendente. A permissão de excluir conteúdo não implementa o fluxo de denúncias de BK-027.
+
 ## Prioridade
 
 `P0`: necessário para TCC EBAC; `P1`: melhoria aprovada importante; `P2`: acabamento/operacional. **A ordem respeita dependências e não implica duração.**

@@ -1,6 +1,6 @@
 # Implantação, operação e entrega acadêmica
 
-O [repositório GitHub](https://github.com/razag1/eco-social) foi confirmado na auditoria 05.10. Hospedagem e URL pública da aplicação continuam pendentes.
+O [repositório GitHub](https://github.com/razag1/eco-social) foi confirmado na auditoria 05.10. Os fornecedores foram escolhidos para planejamento. O provisionamento dos serviços de produção, a integração e a URL pública continuam pendentes.
 
 ## Exigências EBAC: obrigatórias
 
@@ -11,16 +11,21 @@ O [repositório GitHub](https://github.com/razag1/eco-social) foi confirmado na 
 
 O enunciado **não** exige PythonAnywhere ou Vercel especificamente.
 
-## Infraestrutura considerada
+## Infraestrutura escolhida para planejamento
 
-| Camada | Possibilidade discutida | Condição antes de escolher |
+O responsável aprovou [D-16 a D-21](../planejamento/DECISOES_E_PENDENCIAS.md#hospedagem-e-versionamento) em **30/12/2026**. O orçamento de hospedagem é de **R$ 0**, sem exceções. As escolhas são do projeto Eco.
+
+| Camada | Escolha aprovada | Verificação pendente |
 | --- | --- | --- |
-| Front-end React | Vercel | Revisar uso permitido, franquias, configurações de origem/rotas |
-| Back-end Django | Render ou PythonAnywhere | Validar restrições, suspensão, persistência, versão Python e custos |
-| PostgreSQL | Neon ou alternativa | Validar retenção, tamanho, disponibilidade, backup, custos |
-| Avatar | Cloudinary ou storage equivalente | Validar limites, remoção, segurança e persistência |
+| Front-end React | Render Static Site Free | Cotas de build e tráfego, rotas e URL gratuita |
+| Back-end Django | Render Web Service Free | Compatibilidade com Python, limites de execução, suspensão e URL gratuita |
+| PostgreSQL | Neon Free | Conexão, limites de uso, persistência, retenção e recuperação |
+| Avatares | Cloudinary Free | Cotas de mídia, persistência e exclusão conforme a [ADR-005](../adr/ADR-005-media.md) |
+| Versionamento | GitHub gratuito | Manter o repositório existente dentro dos limites gratuitos |
 
-**R$ 0 é objetivo e não promessa.** Planos, preços, domínio, horas disponíveis e termos podem mudar. Revalidar antes de provisionar.
+Antes de provisionar e novamente antes do deploy, conferir as cotas, as condições vigentes e o tratamento de excedentes. Se houver risco de cobrança, interromper a implantação e registrar o impedimento. Não contratar serviços pagos, habilitar upgrades automáticos ou usar testes gratuitos com cobrança posterior. Respeitar os limites de consumo e aceitar indisponibilidade temporária quando forem atingidos.
+
+Usar as URLs gratuitas fornecidas pelos serviços. Manter segredos exclusivamente no servidor, fora do repositório e do código distribuído ao navegador. Não armazenar PostgreSQL nem avatares no disco efêmero do Render.
 
 ## Conteúdo didático disponível
 
@@ -30,7 +35,9 @@ Se for utilizar webhook, validar a assinatura e evitar endpoints que executem co
 
 ## Checklist de deploy
 
-- [ ] Provider selecionado, franquias/termos verificados e decisão registrada.
+- [x] Fornecedores selecionados e decisões registradas em 30/12/2026.
+- [ ] Verificar e registrar cotas e termos atuais, ausência de upgrades automáticos e de cobranças por excedentes ou após testes.
+- [ ] Provisionar e integrar os serviços gratuitos aprovados.
 - [ ] Separar ambientes local e produção.
 - [ ] Variáveis secretas configuradas somente em secret store do fornecedor.
 - [ ] `DEBUG=False`; HTTPS, hosts permitidos, CSRF/CORS conforme domínio real.

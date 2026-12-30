@@ -1,5 +1,13 @@
 # Modelo de dados — Gate 03 aprovado (planejamento)
 
+## Implementação do Lote B
+
+As migrações iniciais de relationships, posts e interactions criam Follow, Post, Like e Comment. Feed é consulta. Report ainda é conceitual. A autoria aponta para accounts.User. O Django aplica CASCADE pelo ORM. A exclusão de conta não faz parte dessas rotas.
+
+- Follow tem follow_unique_pair e follow_no_self. Like tem like_unique_pair. O índice único atende consultas pela primeira coluna e o Django indexa a FK inversa.
+- Post e Comment usam varchar(280), checks post_has_text e comment_has_text, created_at automático e edited_at anulável. post_author_recent e comment_post_order usam os três campos indicados abaixo. As primeiras colunas dos índices compostos dispensam índices simples adicionais.
+- As contagens são subconsultas independentes por post. A marca de curtida usa EXISTS. As listas carregam autores na própria consulta. O [contrato de paginação](API_REST.md#paginação-do-feed) usa data e chave primária como limite estrito.
+
 ## Modelo conceitual
 
 ```mermaid
@@ -114,8 +122,8 @@ O modelo normaliza `username` com NFKC e minúsculas. O campo tem `unique=True` 
 
 ## Feed, sem tabela própria
 
-Consultar `Post.author_id` pertencente aos `following_id` onde `follower_id` é o usuário autenticado. Ordenação `(created_at DESC, id DESC)`. Publicações próprias ficam no perfil e não entram no feed por padrão. Limite 20; cursor consistente e testes de empates/concorrrência.
+Consultar `Post.author_id` pertencente aos `following_id` onde `follower_id` é o usuário autenticado. Ordenação `(created_at DESC, id DESC)`. Publicações próprias ficam no perfil e não entram no feed por padrão. Limite 20; cursor consistente e testes de empates/concorrência.
 
 ## Validação do modelo
 
-Criar migrações, verificar SQL e constraints, exercitar exclusões, executar testes de concorrência de follow/like e retornar apenas após conferência. A primeira migração de accounts foi aplicada no PostgreSQL local. As demais entidades continuam planejadas.
+As migrações iniciais de accounts e dos três módulos sociais foram aplicadas no PostgreSQL local. O [registro do Lote B](../qualidade/REGISTRO_DE_EVIDENCIAS.md#lote-b) descreve SQL, constraints, casos de cascata e ensaios de concorrência.

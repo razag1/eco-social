@@ -8,7 +8,9 @@ Em [06.2](REGISTRO_DE_EVIDENCIAS.md#gate-062), TC-05 passou na API local. As ver
 
 O [Lote A](REGISTRO_DE_EVIDENCIAS.md#lote-a) cobre TC-03, TC-04 e TC-05 na API. A suíte verifica edição e limpeza da biografia, limites, autorização, conteúdo e tamanho da foto, substituição e exclusão física, rollback, respostas 500 e ordem do bloqueio na atualização de hash. A disputa entre conexões PostgreSQL foi verificada separadamente. Interface, storage de produção e testes após redeploy permanecem planejados.
 
-A suíte local não cobre navegação, interação entre usuários, jornadas E2E, acessibilidade completa ou ambiente de produção. Os cenários que dependem dessas etapas permanecem planejados.
+O [Lote B](REGISTRO_DE_EVIDENCIAS.md#lote-b) cobre TC-06 a TC-15 pela API. Inclui adulteração de autoria, permissões específicas de exclusão, cascata, ausência de credenciais nas 16 operações e paginação com datas iguais, nova inserção, remoção do limite e unfollow. TC-16 e TC-17 têm evidências locais das rotas e tabelas implementadas. As disputas de PUT para Follow e Like foram executadas separadamente da suíte.
+
+A suíte local não cobre navegação no React, jornadas E2E no navegador, acessibilidade completa ou ambiente de produção. Os cenários que dependem dessas etapas permanecem planejados.
 
 ## Cenários rastreáveis
 

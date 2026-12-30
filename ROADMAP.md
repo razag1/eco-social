@@ -10,11 +10,11 @@ Em 28/12/2026, o responsável pelo projeto aprovou a matriz de compatibilidade d
 | 03 — Dados | ER, constraints, políticas de exclusão | **Aprovado** | Modelagem coerente e validável |
 | 04 — Interface | Identidade, wireframes, acessibilidade | **Aprovado** | Fluxos essenciais especificados |
 | 05 — Ambiente | Repositório e projetos iniciais verificáveis | **Concluído e aprovado** | Auditoria Windows, dependências e smoke tests locais |
-| 06 — Back-end | API Django funcional e testada | Em andamento (Lote A testado localmente) | Fluxos críticos REST e permissões passando |
+| 06 — Back-end | API Django funcional e testada | Em andamento (Lotes A e B testados localmente) | Fluxos críticos REST e permissões passando |
 | 07 — Front-end | Interface React funcional | Pendente | Telas principais e estados implementados |
 | 08 — Integração | Fluxos ponta a ponta | Pendente | Cadastro → follow → post → like/comment → perfil |
 | 09 — Qualidade/segurança | Testes e auditoria de acesso | Pendente | Sem violações críticas; evidências registradas |
-| 10 — Deploy | App público e persistente | Pendente | URL funcional, dados/avatares persistentes, HTTPS |
+| 10 — Deploy | App público e persistente | Pendente. Fornecedores escolhidos, serviços de produção ainda não provisionados | Custo de R$ 0, URL gratuita funcional, dados e avatares persistentes, HTTPS |
 | 11 — Documentação | README operacional e API | Pendente | Terceiro consegue instalar/usar com instruções reais |
 | 12 — Entrega EBAC | Revisão final e publicação | Pendente | Matriz obrigatória comprovada + links GitHub/deploy |
 
@@ -43,6 +43,7 @@ Em 28/12/2026, o responsável pelo projeto aprovou a matriz de compatibilidade d
 | 06.1 — BK-007 | [Cadastro, login, logout e consulta do titular](docs/arquitetura/API_REST.md) implementados e [testados no PostgreSQL](docs/qualidade/REGISTRO_DE_EVIDENCIAS.md#gate-061) |
 | 06.2 — BK-008 | [Troca independente de senha](docs/arquitetura/API_REST.md#troca-de-senha) implementada com revogação e novo login obrigatório. [TC-05 validado na API local](docs/qualidade/REGISTRO_DE_EVIDENCIAS.md#gate-062). |
 | Lote A — BK-009 e BK-010 | [Perfil e foto](docs/arquitetura/API_REST.md#perfil-e-foto) testados com as correções de 06.2 no PostgreSQL. [Evidências locais](docs/qualidade/REGISTRO_DE_EVIDENCIAS.md#lote-a). Interface e persistência no deploy pendentes. |
+| Lote B — BK-011 a BK-017 | [API social](docs/arquitetura/API_REST.md#lote-b) com relacionamentos, CRUD textual, curtidas, comentários e feed exclusivo. [Evidências locais](docs/qualidade/REGISTRO_DE_EVIDENCIAS.md#lote-b). Interface, integração no navegador e deploy pendentes. |
 
 ## Sequência recomendada após ambiente
 
@@ -55,6 +56,12 @@ Em 28/12/2026, o responsável pelo projeto aprovou a matriz de compatibilidade d
 7. **Perfil e avatar:** edição parcial de nome/foto/senha, biografia.
 8. **Extras finais:** busca, temas, relatórios e moderação básica, exclusão de conta.
 9. **Integração, E2E, segurança, deploy e documentação de execução**, nesta ordem dependente de evidências.
+
+## Gate 10 — planejamento de hospedagem
+
+Em 30/12/2026, o responsável aprovou [D-16 a D-21](docs/planejamento/DECISOES_E_PENDENCIAS.md#hospedagem-e-versionamento). O plano prevê Render Static Site Free para React, Render Web Service Free para Django, Neon Free para PostgreSQL, Cloudinary Free para avatares e GitHub gratuito para versionamento.
+
+P-05 e P-06 seguem abertas para integração e validação em produção. Antes do deploy, verificar as cotas e condições vigentes segundo o [checklist de implantação](docs/operacao/ENTREGA_E_DEPLOY.md#checklist-de-deploy). Se a operação puder gerar cobrança, manter o Gate 10 pendente.
 
 ## Protocolo de conclusão de tarefa
 

@@ -20,6 +20,21 @@
 | D-14 | O responsável aprovou o encerramento do Gate 05 em 28/12/2026, considerando as ressalvas não impeditivas da auditoria | 05.10 |
 | D-15 | TokenAuthentication nativo do DRF aprovado pelo responsável em 28/12/2026 conforme [ADR-004](../adr/ADR-004-auth-pendente.md) | 06.0 |
 
+## Hospedagem e versionamento
+
+Em **30/12/2026**, o responsável pelo Eco aprovou as decisões D-16 a D-21 para o planejamento do Gate 10. Os serviços de produção ainda não foram provisionados. O repositório GitHub já existe.
+
+| ID | Decisão aprovada |
+| --- | --- |
+| D-16 | Orçamento de hospedagem estritamente limitado a **R$ 0**. |
+| D-17 | Front-end React no Render Static Site Free. |
+| D-18 | Back-end Django no Render Web Service Free. |
+| D-19 | PostgreSQL no Neon Free. |
+| D-20 | Avatares no Cloudinary Free, conforme a [ADR-005](../adr/ADR-005-media.md). |
+| D-21 | GitHub gratuito para versionamento. |
+
+Não contratar serviços pagos, permitir upgrades automáticos ou usar períodos de teste com cobrança posterior. Respeitar as cotas gratuitas e aceitar indisponibilidade temporária ao atingir os limites. Usar as URLs gratuitas dos serviços e manter os segredos de infraestrutura exclusivamente no servidor. O banco e os avatares devem ficar fora do disco efêmero do Render. Conferir as [condições de implantação](../operacao/ENTREGA_E_DEPLOY.md) antes do deploy.
+
 ## Pendências que bloqueiam partes do desenvolvimento
 
 | ID | Questão | Gatilho/onde resolver |
@@ -28,8 +43,8 @@
 | P-02 | [Matriz de compatibilidade aprovada](../qualidade/REGISTRO_DE_EVIDENCIAS.md#encerramento-formal-do-gate-05) | Resolvida em 28/12/2026 (D-13) |
 | P-03 | Token nativo do DRF para a API. Armazenamento no React ainda sem decisão. | Mecanismo resolvido em 06.0 (D-15) |
 | P-04 | Contrato final de URLs, payloads e status HTTP | Antes de implementar integração front/backend |
-| P-05 | Provedor de hospedagem e quotas/custo verdadeiro | Antes de Gate 10 |
-| P-06 | Storage definitivo de avatares. RF-04 usa mídia local no desenvolvimento | Antes do deploy |
+| P-05 | Render e Neon selecionados (D-17 a D-19). Provisionamento, integração e validação em produção pendentes | Verificar cotas e condições de custo zero antes do deploy e validar no Gate 10 |
+| P-06 | Cloudinary Free selecionado (D-20). RF-04 usa mídia local no desenvolvimento. Provisionamento, integração e validação em produção pendentes | Conferir cotas antes do deploy e testar persistência, substituição e remoção no Gate 10 |
 | P-07 | Critérios adicionais EBAC e prazo, caso a plataforma os disponibilize | Antes do Gate 12 |
 | P-08 | Termos, aviso de privacidade, denúncia e retenção | Antes de abertura pública ampla |
 | P-09 | Política de visibilidade de perfis/posts para não autenticados | Antes do contrato final de API |

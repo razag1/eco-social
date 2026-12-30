@@ -17,6 +17,13 @@ from .models import User
 from .validators import AVATAR_FORMATS, validate_avatar
 
 
+class PublicUserSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = User
+        fields = ("id", "username", "display_name", "avatar")
+        read_only_fields = fields
+
+
 class UserSerializer(serializers.ModelSerializer):
     class Meta:
         model = User

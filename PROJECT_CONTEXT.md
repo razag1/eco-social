@@ -1,7 +1,7 @@
 # Contexto rápido do projeto — leitura prioritária
 
 **Nome:** Eco (`eco.`) · **Produto:** rede social genérica de microblogging · **Idioma:** pt-BR.  
-Gates 00–04 aprovados. **Gate 05 concluído e aprovado em 28/12/2026.** O Gate 06 está em andamento. A [auditoria 05.10](docs/qualidade/REGISTRO_DE_EVIDENCIAS.md#gate-0510) confirmou PostgreSQL, 12 testes Django e 2 Vitest. O React exibe a tela inicial. O [contrato do Lote A](docs/arquitetura/API_REST.md) cobre cadastro, login, logout, edição independente de nome, biografia, avatar e senha e consulta do titular com token nativo do DRF.
+Gates 00–04 aprovados. **Gate 05 concluído e aprovado em 28/12/2026.** O Gate 06 está em andamento. A [auditoria 05.10](docs/qualidade/REGISTRO_DE_EVIDENCIAS.md#gate-0510) confirmou PostgreSQL, 12 testes Django e 2 Vitest. O React exibe a tela inicial. O [contrato do Lote A](docs/arquitetura/API_REST.md) cobre cadastro, login, logout, edição independente de nome, biografia, avatar e senha e consulta do titular com token nativo do DRF. O [Lote B](docs/arquitetura/API_REST.md#lote-b) implementou as 16 operações sociais de BK-011 a BK-017. [Testes locais](docs/qualidade/REGISTRO_DE_EVIDENCIAS.md#lote-b) cobrem feed, publicações por perfil, relações, interações e autorização. O React ainda não consome a API.
 **Fonte normativa principal:** enunciado transcrito em [`docs/ebac/ENUNCIADO_FORNECIDO.md`](docs/ebac/ENUNCIADO_FORNECIDO.md).
 
 ## Regras imutáveis da v1.0
@@ -25,11 +25,15 @@ Gates 00–04 aprovados. **Gate 05 concluído e aprovado em 28/12/2026.** O Gate
 
 Se documentos entrarem em conflito, aplicar essa hierarquia e registrar a divergência em [`docs/planejamento/DECISOES_E_PENDENCIAS.md`](docs/planejamento/DECISOES_E_PENDENCIAS.md).
 
+## Hospedagem planejada
+
+Em 30/12/2026, o responsável aprovou [D-16 a D-21](docs/planejamento/DECISOES_E_PENDENCIAS.md#hospedagem-e-versionamento) com orçamento estrito de **R$ 0**. React usará Render Static Site Free, Django usará Render Web Service Free, PostgreSQL ficará no Neon Free e avatares no Cloudinary Free. O versionamento continuará no GitHub gratuito. Os serviços de produção ainda não foram provisionados. A [validação das cotas e condições](docs/operacao/ENTREGA_E_DEPLOY.md) precede o deploy.
+
 ## Pontos que NÃO estão confirmados
 
 - Contas de hospedagem, URL de deploy e data de entrega. As versões do back-end constam em [Ambiente](docs/operacao/AMBIENTE.md).
 - Armazenamento da chave no cliente React e origens CORS.
-- Contrato final de endpoints e payloads, plano de privacidade/moderação, hospedagem e custos reais.
+- Contratos das operações futuras, plano de privacidade/moderação e validação das integrações em produção.
 - Testes dos demais endpoints, integração com o React e aplicação no ar.
 - Correspondência com **todas** as aulas: somente o enunciado, o PDF recebido e o programa público foram conferidos.
 
