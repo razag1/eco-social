@@ -4,6 +4,10 @@ O [Gate 05.9](REGISTRO_DE_EVIDENCIAS.md#gate-059) executou 12 testes de accounts
 
 No [Gate 06.1](REGISTRO_DE_EVIDENCIAS.md#gate-061), TC-01 e TC-02 passaram no nível da API de contas, incluindo o logout e a revogação. TC-16 e TC-17 têm cobertura parcial para essas rotas. As verificações de dados sensíveis cobrem respostas e mensagens de aviso do Django em teste. TC-21 completo depende da infraestrutura final.
 
+Em [06.2](REGISTRO_DE_EVIDENCIAS.md#gate-062), TC-05 passou na API local. As verificações incluem ausência de token, chave inválida, senha atual, campos obrigatórios, confirmação divergente, força e reutilização da senha, preservação do perfil, isolamento entre contas, revogação e novo login. Falha na revogação e autenticação com dados desatualizados foram simuladas. A interface de troca ainda não foi testada.
+
+O [Lote A](REGISTRO_DE_EVIDENCIAS.md#lote-a) cobre TC-03, TC-04 e TC-05 na API. A suíte verifica edição e limpeza da biografia, limites, autorização, conteúdo e tamanho da foto, substituição e exclusão física, rollback, respostas 500 e ordem do bloqueio na atualização de hash. A disputa entre conexões PostgreSQL foi verificada separadamente. Interface, storage de produção e testes após redeploy permanecem planejados.
+
 A suíte local não cobre navegação, interação entre usuários, jornadas E2E, acessibilidade completa ou ambiente de produção. Os cenários que dependem dessas etapas permanecem planejados.
 
 ## Cenários rastreáveis

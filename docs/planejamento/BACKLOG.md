@@ -2,7 +2,7 @@
 
 BK-003 e BK-004 verificados no Windows. A [execução de BK-005](../qualidade/REGISTRO_DE_EVIDENCIAS.md) confirmou a primeira migração, as constraints e a autenticação nativa por username. A validação funcional no admin continua pendente.
 
-BK-006 resolvido pela [ADR-004](../adr/ADR-004-auth-pendente.md). BK-007 implementado e testado localmente com GET do titular. BK-008 continua pendente.
+BK-006 resolvido pela [ADR-004](../adr/ADR-004-auth-pendente.md). BK-007 implementado e testado localmente com GET do titular. BK-008 [testado em 06.2](../qualidade/REGISTRO_DE_EVIDENCIAS.md#gate-062). BK-009 e BK-010 testados na API no [Lote A](../qualidade/REGISTRO_DE_EVIDENCIAS.md#lote-a). A persistência da foto foi verificada localmente. Falta validá-la no deploy.
 
 ## Prioridade
 

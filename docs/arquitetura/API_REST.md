@@ -1,6 +1,6 @@
 # API REST — Eco v1
 
-A base é `/api/v1/`. Apenas as quatro operações de 06.1 abaixo foram implementadas. As demais são propostas.
+A base é `/api/v1/`. As oito operações do Lote A abaixo foram implementadas. As demais são propostas.
 
 ## Convenções
 
@@ -11,16 +11,20 @@ A base é `/api/v1/`. Apenas as quatro operações de 06.1 abaixo foram implemen
 - Datas em ISO 8601 com fuso/UTC; o front-end formata para pt-BR.
 - A [ADR-004](../adr/ADR-004-auth-pendente.md) define o token nativo do DRF. Envie JSON com `Content-Type: application/json`. Use HTTPS em produção.
 
-## Contrato implementado no Gate 06.1
+## Contrato implementado no Lote A
 
 | Método e caminho completo | Entrada | Sucesso |
 | --- | --- | --- |
 | POST /api/v1/auth/register/ | JSON com username, email, display_name e password obrigatórios | 201 com o próprio perfil, sem emissão de token |
 | POST /api/v1/auth/login/ | JSON com identifier (username ou e-mail) e password | 200 com `{"token":"<chave>"}` |
 | GET /api/v1/users/me/ | Token obrigatório, sem corpo | 200 com o próprio perfil |
+| PATCH /api/v1/users/me/ | Token e JSON com display_name e/ou bio | 200 com o perfil atualizado |
+| PATCH /api/v1/users/me/avatar/ | Token e multipart/form-data com um arquivo avatar | 200 com o perfil atualizado |
+| DELETE /api/v1/users/me/avatar/ | Token, sem corpo | 204 mesmo se já não havia foto |
 | POST /api/v1/auth/logout/ | Token obrigatório, sem corpo | 204 sem conteúdo. Revoga a chave compartilhada. |
+| POST /api/v1/auth/change-password/ | Token e três campos de senha obrigatórios | 204 sem corpo. Exige novo login. |
 
-Cadastro e login dispensam autorização. Omita a credencial anterior nesses pedidos. Para as duas rotas protegidas use `Authorization: Token <chave>`. Sessão e Bearer não autenticam. O login reutiliza a chave ativa. Depois do logout, um novo login emite outra chave.
+Cadastro e login dispensam autorização. Omita a credencial anterior nesses pedidos. Para todas as operações protegidas use `Authorization: Token <chave>`. Sessão e Bearer não autenticam. O login reutiliza a chave ativa. Depois do logout, um novo login emite outra chave.
 
 Exemplo de cadastro com valores ilustrativos. Substitua o marcador de senha no cliente.
 
@@ -38,7 +42,35 @@ Exemplo do perfil devolvido ao titular no cadastro e em GET /users/me/. O e-mail
 
 - 400 para campos inválidos ou ausentes, com mensagens por campo. Duplicidade de username ou e-mail retorna `{"detail":"Nome de usuário ou e-mail já cadastrado."}`.
 - 401 com `WWW-Authenticate: Token` para autenticação ausente ou inválida em rotas protegidas. Credenciais de login incorretas, conta inexistente ou inativa recebem a mesma resposta `{"detail":"Credenciais inválidas."}`.
-- 405 para método não permitido em uma rota autenticada. As respostas dos quatro endpoints usam `Cache-Control` com `no-store`.
+- 405 para método não permitido em uma rota autenticada. As respostas das oito operações usam `Cache-Control` com `no-store`.
+
+### Perfil e foto
+
+Envie `{"display_name":"Ana"}` ou `{"bio":"Estudante"}` para editar um campo isoladamente. Também é possível enviar ambos. Nome obrigatório quando enviado (1–50 caracteres), biografia até 160. Use `{"bio":""}` para limpar. Objeto vazio, campos extras e valores inválidos retornam 400.
+
+Para enviar ou substituir a foto use o campo `avatar` em multipart. JPEG (.jpg ou .jpeg), PNG e WebP até 2.097.152 bytes. Extensão, conteúdo e tipo MIME precisam corresponder. Apenas um arquivo. Dados inválidos retornam 400 e JSON no upload retorna 415. A resposta inclui a URL de mídia em `avatar`. Após remoção, GET retorna `avatar: null`. O cliente exibirá a imagem padrão. As edições preservam a senha e o token.
+
+### Troca de senha
+
+Envie `POST /api/v1/auth/change-password/` com `Authorization: Token <chave>` e `Content-Type: application/json`. Os valores abaixo são marcadores.
+
+```json
+{
+  "current_password": "<senha atual>",
+  "new_password": "<nova senha>",
+  "new_password_confirm": "<nova senha>"
+}
+```
+
+A API identifica a conta exclusivamente pelo token. Os campos preservam espaços. A nova senha deve coincidir com a confirmação, diferir da atual e passar nos validadores do Django para o titular. Não envie campos do perfil ou identificadores de conta.
+
+| HTTP | Comportamento |
+| --- | --- |
+| 204 | Corpo vazio. Descarte a chave revogada e faça login com a senha nova. |
+| 400 | Campo ausente, senha atual incorreta, confirmação divergente, senha repetida ou rejeitada pelos validadores. Para um erro de campo, o JSON associa o nome a uma lista de mensagens. A senha e o token continuam válidos. |
+| 401 | Token ausente, inválido ou revogado. A conta não é alterada. |
+
+Uma confirmação divergente retorna `{"new_password_confirm":["As senhas não coincidem."]}`. Nenhuma resposta de validação inclui os valores de entrada, o hash ou a chave.
 
 ## Catálogo de rotas candidatas
 
@@ -46,15 +78,9 @@ Exemplo do perfil devolvido ao titular no cadastro e em GET /users/me/. O e-mail
 
 | Método | Caminho | Operação | Acesso esperado |
 | --- | --- | --- | --- |
-| POST | `/auth/change-password/` | Trocar senha com senha atual | Autenticado |
-| PATCH | `/users/me/` | Alterar nome e/ou biografia (partial) | Titular |
-| PATCH | `/users/me/avatar/` | Upload ou troca da foto | Titular |
-| DELETE | `/users/me/avatar/` | Retirar foto | Titular |
 | DELETE | `/users/me/` | Excluir conta após confirmação | Titular |
 | GET | `/users/` | Buscar/listar usuários (`?search=`) | Autenticado |
 | GET | `/users/{username}/` | Perfil por username | Autenticado |
-
-> O contrato de upload do avatar e de atualização parcial permanece em análise.
 
 ### Relacionamentos
 
@@ -130,7 +156,7 @@ Os valores do exemplo são fictícios, não representam dados ou IDs existentes.
 { "display_name": "Novo nome" }
 ```
 
-Nenhum campo não modificado precisa ser reenviado. A senha terá endpoint e validação independentes.
+Nenhum campo não modificado precisa ser reenviado. A senha já possui endpoint e validação independentes.
 
 ### Denúncia
 

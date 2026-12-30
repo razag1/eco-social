@@ -1,3 +1,6 @@
+from unittest.mock import patch
+
+from django.test import override_settings
 from django.urls import reverse
 from rest_framework.authtoken.models import Token
 from rest_framework.test import APITestCase
@@ -155,12 +158,34 @@ class AccountAPITests(APITestCase):
         for secret in (key, self.data["password"], "incorrect-secret"):
             self.assertNotIn(secret, output)
 
-    def test_profile_is_read_only_and_logout_requires_post(self):
+    def test_profile_rejects_put_and_logout_requires_post(self):
         self.register()
         key = self.login().data["token"]
         self.client.credentials(HTTP_AUTHORIZATION=f"Token {key}")
         self.assertEqual(self.client.get(self.logout_url).status_code, 405)
         self.assertEqual(
-            self.client.patch(self.me_url, {}, format="json").status_code, 405
+            self.client.put(self.me_url, {}, format="json").status_code, 405
         )
         self.assertEqual(self.client.get(self.me_url).status_code, 200)
+
+    @override_settings(DEBUG=True)
+    def test_auth_internal_errors_hide_credentials(self):
+        secret = self.data["password"]
+        with self.assertLogs(level="ERROR") as logs:
+            with patch.object(
+                User.objects, "create_user", side_effect=RuntimeError(secret)
+            ):
+                register = self.register()
+            user = User.objects.create_user(**self.data)
+            with patch(
+                "apps.accounts.serializers.authenticate",
+                side_effect=RuntimeError(secret),
+            ):
+                login = self.login()
+        for response in (register, login):
+            self.assertEqual(response.status_code, 500)
+            self.assertEqual(response.json(), {"detail": "Erro interno."})
+            for value in (secret, user.email, user.password):
+                self.assertNotIn(value, response.content.decode())
+                self.assertNotIn(value, str(logs.output))
+        self.assertFalse(Token.objects.exists())

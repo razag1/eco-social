@@ -10,7 +10,7 @@ Em 28/12/2026, o responsável pelo projeto aprovou a matriz de compatibilidade d
 | 03 — Dados | ER, constraints, políticas de exclusão | **Aprovado** | Modelagem coerente e validável |
 | 04 — Interface | Identidade, wireframes, acessibilidade | **Aprovado** | Fluxos essenciais especificados |
 | 05 — Ambiente | Repositório e projetos iniciais verificáveis | **Concluído e aprovado** | Auditoria Windows, dependências e smoke tests locais |
-| 06 — Back-end | API Django funcional e testada | Em andamento (06.1 testada localmente) | Fluxos críticos REST e permissões passando |
+| 06 — Back-end | API Django funcional e testada | Em andamento (Lote A testado localmente) | Fluxos críticos REST e permissões passando |
 | 07 — Front-end | Interface React funcional | Pendente | Telas principais e estados implementados |
 | 08 — Integração | Fluxos ponta a ponta | Pendente | Cadastro → follow → post → like/comment → perfil |
 | 09 — Qualidade/segurança | Testes e auditoria de acesso | Pendente | Sem violações críticas; evidências registradas |
@@ -41,7 +41,8 @@ Em 28/12/2026, o responsável pelo projeto aprovou a matriz de compatibilidade d
 | --- | --- |
 | 06.0 — BK-006 | [Token nativo do DRF](docs/adr/ADR-004-auth-pendente.md) aprovado pelo responsável em 28/12/2026 |
 | 06.1 — BK-007 | [Cadastro, login, logout e consulta do titular](docs/arquitetura/API_REST.md) implementados e [testados no PostgreSQL](docs/qualidade/REGISTRO_DE_EVIDENCIAS.md#gate-061) |
-| 06.2 | Próxima etapa, sem implementação. Confirmar o escopo. BK-008 prevê a troca de senha isolada e exige definir a revogação do token nesse fluxo. |
+| 06.2 — BK-008 | [Troca independente de senha](docs/arquitetura/API_REST.md#troca-de-senha) implementada com revogação e novo login obrigatório. [TC-05 validado na API local](docs/qualidade/REGISTRO_DE_EVIDENCIAS.md#gate-062). |
+| Lote A — BK-009 e BK-010 | [Perfil e foto](docs/arquitetura/API_REST.md#perfil-e-foto) testados com as correções de 06.2 no PostgreSQL. [Evidências locais](docs/qualidade/REGISTRO_DE_EVIDENCIAS.md#lote-a). Interface e persistência no deploy pendentes. |
 
 ## Sequência recomendada após ambiente
 

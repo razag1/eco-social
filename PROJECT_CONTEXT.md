@@ -1,7 +1,7 @@
 # Contexto rápido do projeto — leitura prioritária
 
 **Nome:** Eco (`eco.`) · **Produto:** rede social genérica de microblogging · **Idioma:** pt-BR.  
-Gates 00–04 aprovados. **Gate 05 concluído e aprovado em 28/12/2026.** O Gate 06 está em andamento. A [auditoria 05.10](docs/qualidade/REGISTRO_DE_EVIDENCIAS.md#gate-0510) confirmou PostgreSQL, 12 testes Django e 2 Vitest. O React exibe a tela inicial. O [contrato de 06.1](docs/arquitetura/API_REST.md) cobre cadastro, login, logout e consulta do titular com token nativo do DRF.
+Gates 00–04 aprovados. **Gate 05 concluído e aprovado em 28/12/2026.** O Gate 06 está em andamento. A [auditoria 05.10](docs/qualidade/REGISTRO_DE_EVIDENCIAS.md#gate-0510) confirmou PostgreSQL, 12 testes Django e 2 Vitest. O React exibe a tela inicial. O [contrato do Lote A](docs/arquitetura/API_REST.md) cobre cadastro, login, logout, edição independente de nome, biografia, avatar e senha e consulta do titular com token nativo do DRF.
 **Fonte normativa principal:** enunciado transcrito em [`docs/ebac/ENUNCIADO_FORNECIDO.md`](docs/ebac/ENUNCIADO_FORNECIDO.md).
 
 ## Regras imutáveis da v1.0

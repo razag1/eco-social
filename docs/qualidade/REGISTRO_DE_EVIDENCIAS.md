@@ -182,3 +182,52 @@ O DRF forneceu 0001_initial, 0002_auto_20160226_1747, 0003_tokenproxy e 0004_alt
 - Primeira execução com 22 testes aprovados. Após acrescentar verificações de logs e métodos HTTP, a suíte completa passou com **24 testes em 16,188 s**, incluindo 12 testes anteriores do modelo e 12 de API em [test_api.py](../../backend/apps/accounts/test_api.py). O banco de testes foi preservado.
 - TC-01 e TC-02 na API local cobrem cadastro, hash, rejeição de dados inválidos e duplicados, login por username e e-mail, mensagens uniformes de erro, token compartilhado, conta inativa, acesso ao perfil e revogação. Sessão isolada, Bearer e token inválido não deram acesso. Após logout, a chave anterior recebeu 401 e um novo login emitiu outra.
 - TC-16, TC-17 e TC-21 têm cobertura parcial. Foram verificadas as chaves JSON permitidas, a ausência de senha e hash nas respostas, no-store, os métodos de acesso e a ausência dos valores de teste nas mensagens de aviso capturadas de django.request. Não foram auditados os logs de infraestrutura, HTTPS de produção, cliente React ou integração externa.
+
+### Gate 06.2
+
+Em 29/12/2026, entre 20h15 e 20h19 (UTC−03), no Windows, o SHA local e a main no GitHub coincidiam no [checkpoint de 06.1](https://github.com/razag1/eco-social/commit/a0f8dbb995847ede00f5b0c42b690baf81df87e8). A implementação de BK-008 foi verificada localmente. O [contrato da troca de senha](../arquitetura/API_REST.md#troca-de-senha) cobre RF-05, RN-04, RN-08 e RN-43.
+
+- O Docker Desktop estava parado. Após `docker desktop start --detach` e `docker compose start --wait db`, o contêiner existente ficou saudável. Via psql e Django, a identidade do PostgreSQL 17.12 foi conferida em 127.0.0.1:55432. O banco de desenvolvimento era eco_dev. A suíte usou test_eco_dev com preservação dos dados entre execuções.
+- Em backend, passaram `poetry check --lock`, `poetry run ruff check .` e `poetry run ruff format --check .` (17 arquivos). Via `poetry run python -u -`, MigrationExecutor verificou o histórico e o plano vazio. O check do banco passou sem problemas, makemigrations não detectou mudanças e migrate em modo de conferência não indicou pendências.
+- Chamadas executadas após validar a conexão pelo Django:
+
+```python
+from django.core.management import call_command as run
+
+run("check", databases=["default"])
+run("makemigrations", dry_run=True, check_changes=True, interactive=False)
+run("migrate", check_unapplied=True)
+run("test", keepdb=True, verbosity=2)
+```
+
+**37 testes passaram em 27,263 s**. A suíte soma 24 testes anteriores e [13 novos testes de troca de senha](../../backend/apps/accounts/test_change_password.py). Ao término, os dois bancos mantinham 23 migrações e nenhum usuário ou token residual.
+
+TC-05 passou no nível da API. O sucesso retornou 204 sem conteúdo e invalidou a chave. A senha antiga deixou de autenticar e a nova permitiu obter outra chave. As falhas de validação preservaram o hash e o token. Os testes compararam os demais campos do titular, inclusive a referência de avatar, e verificaram a preservação de outra conta. Uma falha simulada na exclusão do token reverteu a troca. Outro teste simulou um login com o estado anterior à troca. Não foi executado teste de carga concorrente, de upload ou de interface React.
+
+### Lote A
+
+Em 30/12/2026, no Windows, base local a0f8dbb, PostgreSQL do Eco em Docker, banco test_eco_dev preservado. Escopo de BK-007 a BK-010 na API. O Gate 06 continua em andamento.
+
+**Evidência humana anterior de 06.2.** O responsável relatou 37 testes aprovados, cadastro fictício, login, troca de senha com 204, rejeição do token e senha anteriores, novo login com outra chave, persistência após reiniciar o Django e preservação do perfil. Relatou também a exclusão da conta e a conferência dos tokens. Uma consulta sem credencial por indisponibilidade da variável PowerShell foi repetida com sucesso após login.
+
+**Revisão direta das ressalvas.** Antes da correção, uma falha simulada na revogação expôs as duas senhas no 500 com DEBUG ativo. Após a correção, nenhuma das duas senhas, hash ou chave apareceu nessa resposta. Cadastro, login e alteração de senha têm regressões automatizadas de erro interno. A transação preservou senha e chave ao falhar a revogação.
+
+A disputa com hash antigo usou duas conexões PostgreSQL e uma pausa controlada durante a autenticação. Antes, o login restaurou a senha antiga depois do 204. Após antecipar o bloqueio, pg_blocking_pids confirmou que a troca aguardou o login. Login 200, troca 204, somente a senha nova válida e nenhum token ativo ao final. O ensaio concorrente ocorreu separadamente da suíte, sem teste de carga.
+
+**Comandos em backend**
+
+```powershell
+poetry check --lock
+poetry run ruff check --no-cache .
+poetry run ruff format --check --no-cache .
+poetry run python -B manage.py check --database default
+poetry run python -B manage.py makemigrations --check --dry-run
+poetry run python -B manage.py migrate --check
+poetry run python -B manage.py test --keepdb -v 1
+```
+
+Poetry e lint passaram. Ruff confirmou 19 arquivos formatados. Django sem problemas, alterações de modelo ou migrações pendentes. 46 testes passaram em 28,418 s. As três respostas 500 induzidas nos testes de regressão foram esperadas.
+
+**Aceite na API local.** Em ensaio adicional com APIClient e uma única conta sintética, cadastro 201, login e GET 200, nome e bio em PATCH separados 200, envio e substituição da foto 200. Um segundo processo Django recuperou a imagem do diretório temporário compartilhado com HTTP 200. Troca de senha 204, token e senha antigos rejeitados com 401, novo login 200 e perfil preservado. Remoção da foto e logout 204, GET posterior 401. Após limpeza, zero usuários e tokens no banco de teste.
+
+TC-01 a TC-05 cobertos na API local. A interface e o armazenamento persistente no deploy não foram testados. EB-02 permanece parcial. O fornecedor de mídia e o tratamento operacional de arquivos órfãos seguem pendentes.

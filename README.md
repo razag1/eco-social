@@ -2,7 +2,7 @@
 
 > **TCC Full Stack Python — EBAC** · 28/12/2026 · Gate 05 concluído e aprovado.
 
-O Eco é um projeto de microblogging. A versão planejada inclui perfis, publicações, curtidas, comentários e feed exclusivo das pessoas seguidas. Hoje há um modelo de usuário Django, PostgreSQL local e uma tela inicial React. A [API de contas](docs/arquitetura/API_REST.md) permite cadastro, login, logout e consulta do próprio perfil. A interface ainda não consome essas rotas e os fluxos sociais continuam planejados.
+O Eco é um projeto de microblogging. A versão planejada inclui perfis, publicações, curtidas, comentários e feed exclusivo das pessoas seguidas. Hoje há um modelo de usuário Django, PostgreSQL local e uma tela inicial React. A [API de contas](docs/arquitetura/API_REST.md) permite cadastro, login, logout, edição independente de nome, biografia, avatar e senha e consulta do próprio perfil. A interface ainda não consome essas rotas e os fluxos sociais continuam planejados.
 
 ## Execução local no Windows
 
@@ -34,7 +34,7 @@ Use PowerShell, Git, Python 3.14, Poetry 2.5, Node.js 24 com npm e Docker Deskto
 | Gates 00 a 04 | Aprovados em planejamento |
 | Gates 05.6 e 05.7 | Django e DRF com `accounts.User` e PostgreSQL em Docker. Migrações aplicadas localmente. |
 | Repositório | [Checkpoint d507f94](https://github.com/razag1/eco-social/commit/d507f9474f1823af8a14611bad5632e72e07bdb9) confirmado em main em 28/12/2026. |
-| Testes locais | 24 testes Django passaram em 06.1. Os dois testes Vitest foram executados no Gate 05. [Aprovações de 05.2 e do Gate 05](docs/qualidade/REGISTRO_DE_EVIDENCIAS.md#encerramento-formal-do-gate-05). |
+| Testes locais | 46 testes Django passaram no [Lote A](docs/qualidade/REGISTRO_DE_EVIDENCIAS.md#lote-a). Os dois testes Vitest foram executados no Gate 05. [Aprovações de 05.2 e do Gate 05](docs/qualidade/REGISTRO_DE_EVIDENCIAS.md#encerramento-formal-do-gate-05). |
 | URL de deploy | Não disponível |
 | Data limite de entrega | Não informada |
 

@@ -32,6 +32,9 @@ if env_file.is_file():
             "DJANGO_DEBUG",
             "ECO_DB_PASSWORD",
             "ECO_DB_PORT",
+            "ECO_MEDIA_ROOT",
+            "ECO_MEDIA_URL",
+            "ECO_MEDIA_BACKEND",
         }:
             os.environ.setdefault(name, value.strip())
 
@@ -61,6 +64,7 @@ INSTALLED_APPS = [
 AUTH_USER_MODEL = "accounts.User"
 
 REST_FRAMEWORK = {
+    "EXCEPTION_HANDLER": "config.exceptions.api_exception_handler",
     "DEFAULT_AUTHENTICATION_CLASSES": [
         "rest_framework.authentication.TokenAuthentication",
     ],
@@ -152,7 +156,23 @@ USE_TZ = True
 # https://docs.djangoproject.com/en/5.2/howto/static-files/
 
 STATIC_URL = "static/"
-MEDIA_ROOT = BASE_DIR / "media"
+MEDIA_URL = os.environ.get("ECO_MEDIA_URL") or "/media/"
+MEDIA_ROOT = os.environ.get("ECO_MEDIA_ROOT") or BASE_DIR / "media"
+media_backend = (
+    os.environ.get("ECO_MEDIA_BACKEND") or "django.core.files.storage.FileSystemStorage"
+)
+if (
+    not DEBUG
+    and media_backend == "django.core.files.storage.FileSystemStorage"
+    and not os.environ.get("ECO_MEDIA_ROOT")
+):
+    raise ImproperlyConfigured(
+        "Defina ECO_MEDIA_ROOT persistente ou ECO_MEDIA_BACKEND fora do desenvolvimento."
+    )
+STORAGES = {
+    "default": {"BACKEND": media_backend},
+    "staticfiles": {"BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage"},
+}
 
 # Default primary key field type
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field

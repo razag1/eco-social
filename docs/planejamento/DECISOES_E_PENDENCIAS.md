@@ -29,7 +29,7 @@
 | P-03 | Token nativo do DRF para a API. Armazenamento no React ainda sem decisão. | Mecanismo resolvido em 06.0 (D-15) |
 | P-04 | Contrato final de URLs, payloads e status HTTP | Antes de implementar integração front/backend |
 | P-05 | Provedor de hospedagem e quotas/custo verdadeiro | Antes de Gate 10 |
-| P-06 | Storage definitivo de avatares | Antes de RF-04 |
+| P-06 | Storage definitivo de avatares. RF-04 usa mídia local no desenvolvimento | Antes do deploy |
 | P-07 | Critérios adicionais EBAC e prazo, caso a plataforma os disponibilize | Antes do Gate 12 |
 | P-08 | Termos, aviso de privacidade, denúncia e retenção | Antes de abertura pública ampla |
 | P-09 | Política de visibilidade de perfis/posts para não autenticados | Antes do contrato final de API |

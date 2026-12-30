@@ -13,7 +13,8 @@ A solução faz parte do DRF instalado, permite revogação no servidor e segue 
 1. O cadastro cria a conta com o gerenciador do Django. O login valida username ou e-mail e senha e entrega a chave em JSON.
 2. O cliente envia `Authorization: Token <chave>` nas requisições protegidas. HTTPS é obrigatório em produção. Nunca enviar a chave pela URL ou registrar senhas, cabeçalhos de autorização ou corpos de login em logs.
 3. O modelo nativo guarda uma chave legível por conta, sem prazo de validade, refresh automático ou isolamento por dispositivo. Um login válido reutiliza a chave existente. Proteger o banco e seus backups como material sensível.
-4. O logout exclui o token apresentado e invalida o acesso de todos os clientes que compartilhavam essa chave. O próximo login gera uma nova. Em caso de exposição, revogar a chave no servidor. A política para troca de senha deve ser definida quando esse fluxo for implementado.
+4. O logout exclui o token apresentado e invalida o acesso de todos os clientes que compartilhavam essa chave. O próximo login gera uma nova. Em caso de exposição, revogar a chave no servidor.
+5. Em 06.2, a alteração bem-sucedida da senha revoga o token na mesma transação. Todos os clientes precisam autenticar-se novamente. Erros de validação preservam o token e a senha.
 
 ## Limites
 

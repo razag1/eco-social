@@ -116,3 +116,9 @@ npm.cmd run build
 ## Critério de saída do Gate 05
 
 Sistema reprodutível com instruções comprovadas, banco e apps inicializados, verificação de dependências, testes mínimos e conformidade acadêmica revisada. **Não considerar concluído por possuir somente este roteiro.**
+
+## Mídia do Lote A
+
+Com `DJANGO_DEBUG=1`, o desenvolvimento usa `backend/media/avatars/` (ignorado pelo Git). O Django local serve a foto pelo caminho público `/media/`. Use fotos de teste. O campo `avatar` devolve a URL ou null.
+
+Para sair do desenvolvimento, desative a depuração e configure `ECO_MEDIA_ROOT` com o caminho absoluto de um volume persistente ou `ECO_MEDIA_BACKEND` com a classe de armazenamento Django instalada e configurada. Sem uma dessas escolhas o filesystem padrão é recusado fora da depuração. `ECO_MEDIA_URL` permite definir a base pública com barra final. O servidor de mídia ou provedor deve servir os arquivos em produção. Essas variáveis podem vir do ambiente ou do .env local. Fornecedor, persistência após redeploy e limpeza de órfãos ainda precisam de validação.

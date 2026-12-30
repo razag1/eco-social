@@ -1,6 +1,6 @@
 # Segurança, privacidade e autorização
 
-O Gate 06.1 cobre a autenticação da API. Os controles de produção e das funções sociais permanecem planejados.
+O Lote A cobre autenticação, senha, perfil e foto na API. Os controles de produção e das funções sociais permanecem planejados.
 
 ## Autenticação
 
@@ -9,6 +9,14 @@ O Gate 06.1 cobre a autenticação da API. Os controles de produção e das fun�
 - Use HTTPS em produção e envie a chave no cabeçalho Authorization. Respostas usam no-store. O token não expira automaticamente. Um login bem-sucedido reutiliza a chave. Logout remove a chave do servidor para todos os clientes.
 - Restrinja acesso à tabela de tokens, ao admin e a backups. Nunca registre Authorization, senha, corpo de login ou chave em logs. Antes do deploy, verificar a ocultação de dados sensíveis em proxies e monitoramento, desativar DEBUG e definir limites de tentativas.
 - Não há persistência de credenciais implementada no React. localStorage não foi aprovado. Mitigar XSS e definir CORS antes da integração.
+
+## Alteração independente de senha
+
+O token determina o titular. Uma transação bloqueia a linha do usuário ativo e reconfirma a chave. O Django verifica a senha atual com `check_password` sem regravar o hash durante a validação. A confirmação deve ser idêntica e a nova senha deve diferir da atual. A aplicação usa `validate_password` com o titular, `set_password` e grava apenas o campo password.
+
+A remoção do token faz parte da mesma transação. Se a revogação falhar, a gravação da senha é desfeita. A troca concluída exige novo login em todos os dispositivos. O login bloqueia a conta antes de autenticar, inclusive durante a atualização automática de hashes antigos. Confere o hash persistido e a conta ativa antes de obter o token na mesma transação. Não registrar o corpo da requisição.
+
+Exceções inesperadas tratadas pelo DRF retornam 500 com mensagem genérica mesmo em depuração. O tratamento registra a classe da exceção sem incluir a mensagem, o corpo ou as credenciais. Falhas externas ao DRF e logs de infraestrutura precisam de verificação antes do deploy.
 
 ## Controle de acesso: exemplos críticos
 
@@ -40,6 +48,8 @@ Exibir opções apenas a usuários autorizados melhora UX; verificação **sempr
 | Segredos publicados | `.env` fora do Git e secret scanning | TC-23 |
 
 ## Foto de perfil
+
+As escritas do perfil e da foto bloqueiam o titular e reconferem o token. A API recodifica os pixels em até 512 × 512, com nome aleatório. A substituição e a remoção agendam a exclusão anterior após o commit. Se a gravação no banco falhar, a API tenta remover o arquivo recém-gravado. O armazenamento é independente do PostgreSQL. Falhas na exclusão ou interrupções podem deixar órfãos.
 
 Permitidos JPEG, PNG e WebP até 2 MB; verificar o **conteúdo real**, não confiar somente na extensão/`Content-Type`; redimensionar quando adequado e remover arquivos órfãos. Django recomenda precauções específicas para upload: https://docs.djangoproject.com/en/5.2/topics/security/ .
 
